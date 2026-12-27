@@ -29,7 +29,9 @@
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { scroll-behavior: smooth; }
+section[id] { scroll-margin-top: 96px; }
 body {
   margin: 0;
   background: var(--bg);
