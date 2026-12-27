@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>möbel | Fabricación de Mobiliario Único a Medida en Carabobo</title>
+  <meta name="description" content="Centros de entretenimiento, muebles flotantes, paneles TV con iluminación LED y cocinas a medida en Carabobo. Cotiza por WhatsApp, Instagram @mobelvzl o diseña en 3D." />
+  <link rel="icon" type="image/png" href="./assets/brand/mobel-icon-1024.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#inicio">
+        <img src="./assets/brand/mobel_logo.png" alt="möbel" />
+        <span class="brand-tag">Mobiliario a medida · Carabobo</span>
+      </a>
+      <nav class="nav">
+        <a href="#cotizador">Cotizador</a>
+        <a href="#catalogo">Catálogo</a>
+        <a href="#colores">Colores</a>
+        <a href="./configurador/">Configurador 3D</a>
+        <a href="#instagram">@mobelvzl</a>
+      </nav>
+      <div class="header-cta">
+        <a class="btn btn-outline btn-sm" href="./configurador/">Diseñar en 3D</a>
+        <a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="https://wa.me/584220117738?text=Hola%20m%C3%B6bel,%20quiero%20informaci%C3%B3n%20sobre%20mobiliario%20a%20la%20medida.">WhatsApp</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow">TU STAND CA · Fabricación e instalación en Carabobo</span>
+          <h1>Mobiliario único fabricado a la medida de tu espacio.</h1>
+          <p class="lead">Diseñamos y fabricamos centros de entretenimiento flotantes, paneles alistonados con iluminación LED, mobiliario de pared completa y cocinas modulares en 32 acabados oficiales.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="./configurador/">Abrir Configurador 3D</a>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/584220117738?text=Hola%20m%C3%B6bel,%20quiero%20cotizar%20un%20mueble%20a%20la%20medida.">Cotizar por WhatsApp</a>
+            <a class="btn btn-outline" target="_blank" rel="noopener" href="https://www.instagram.com/mobelvzl/">Instagram @mobelvzl</a>
+          </div>
+          <div class="hero-facts">
+            <span><strong>Instalación:</strong> Todo el estado Carabobo</span>
+            <span><strong>Acabados:</strong> 32 colores oficiales</span>
+            <span><strong>Entrega:</strong> 10 a 21 días hábiles</span>
+          </div>
+        </div>
+        <div class="hero-showcase">
+          <figure>
+            <img src="./assets/catalogo/MOD-03.jpg" alt="Centro de entretenimiento pared completa modular möbel" />
+            <figcaption><span>MOD-03 · Pared completa LED</span><span>A medida</span></figcaption>
+          </figure>
+          <figure>
+            <img src="./assets/catalogo/MOD-02.jpg" alt="Panel alistonado con iluminación LED" />
+            <figcaption><span>MOD-02 · Alistonado LED</span><span>A medida</span></figcaption>
+          </figure>
+          <figure>
+            <img src="./assets/catalogo/MOD-04.jpg" alt="Mueble flotante bicolor minimalista" />
+            <figcaption><span>MOD-04 · Flotante</span><span>Desde $150/m</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="cotizador">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Cotizador rápido para tu espacio</h2>
+            <p>Elige un estilo de referencia, el ancho de tu pared y tu color favorito para obtener un estimado total inmediato.</p>
+          </div>
+          <a class="btn btn-outline" href="./configurador/">¿Prefieres armarlo en 3D? →</a>
+        </div>
+
+        <div class="quote-box">
+          <div class="form-grid">
+            <div class="field full">
+              <label for="qModel">Estilo de diseño (referencia)</label>
+              <select id="qModel"></select>
+            </div>
+            <div class="field">
+              <label for="qWidth">Ancho de tu pared (metros)</label>
+              <input id="qWidth" type="number" min="1.0" max="8.0" step="0.1" value="2.4" />
+            </div>
+            <div class="field">
+              <label for="qColor">Acabado / color principal</label>
+              <select id="qColor"></select>
+            </div>
+            <div class="field full">
+              <label for="qCity">Municipio / Zona de instalación</label>
+              <select id="qCity">
+                <option value="Valencia, Carabobo">Valencia (Carabobo)</option>
+                <option value="Naguanagua, Carabobo">Naguanagua (Carabobo)</option>
+                <option value="San Diego, Carabobo">San Diego (Carabobo)</option>
+                <option value="Guacara, Carabobo">Guacara (Carabobo)</option>
+                <option value="Los Guayos, Carabobo">Los Guayos (Carabobo)</option>
+                <option value="Libertador, Carabobo">Libertador (Carabobo)</option>
+                <option value="Fuera de Carabobo (envío/instalación por cotizar)">Otra zona fuera de Carabobo</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="quote-preview">
+            <div class="quote-preview-top">
+              <img id="qImg" src="./assets/catalogo/MOD-01.jpg" alt="Vista previa del modelo" />
+              <div>
+                <strong id="qName">MOD-01</strong>
+                <p id="qDesc" style="margin:4px 0 0;font-size:13px;color:var(--muted)"></p>
+              </div>
+            </div>
+            <div>
+              <div class="quote-total-label">Estimado total para tu espacio</div>
+              <div class="quote-total-value" id="qTotal">$— USD</div>
+            </div>
+            <div class="disclaimer">
+              Precio referencial: puede variar según el tipo de instalación, herrajes, iluminación LED y materiales adicionales. Si la pared no está apta y requiere trabajos adicionales para instalar, aplica un recargo adicional.
+            </div>
+            <a id="qWaBtn" class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/584220117738">Enviar esta cotización por WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="catalogo">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Catálogo de diseños de referencia</h2>
+            <p>Cada modelo puede adaptarse 100% a tus medidas y combinarse en cualquiera de nuestros 32 tonos.</p>
+          </div>
+          <div class="filters">
+            <button type="button" class="chip-btn active" data-cat="todos">Todos</button>
+            <button type="button" class="chip-btn" data-cat="flotante">Flotantes</button>
+            <button type="button" class="chip-btn" data-cat="led">Paneles LED</button>
+            <button type="button" class="chip-btn" data-cat="pared">Pared completa</button>
+            <button type="button" class="chip-btn" data-cat="cocina">Cocinas / Barras</button>
+          </div>
+        </div>
+        <div class="catalog-grid" id="catalogGrid"></div>
+        <div style="text-align:center;margin-top:22px">
+          <button type="button" id="showMoreBtn" class="btn btn-outline" hidden>Ver todos los diseños</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="colores">
+      <div class="wrap colors-layout">
+        <div>
+          <div class="section-head" style="margin-bottom:16px">
+            <div>
+              <h2>32 colores y texturas oficiales</h2>
+              <p>Toca cualquier tono para seleccionarlo automáticamente en el cotizador.</p>
+            </div>
+          </div>
+          <div class="swatch-grid" id="swatchGrid"></div>
+        </div>
+        <div>
+          <img src="./assets/catalogo/muestrario_colores_mobel.png" alt="Muestrario oficial de colores möbel" style="border-radius:14px;border:1px solid var(--line);box-shadow:var(--shadow)" />
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="banner-3d">
+          <div>
+            <span class="eyebrow" style="background:rgba(255,255,255,0.14);color:#fff">Herramienta interactiva</span>
+            <h2>Diseña tu centro de entretenimiento en 3D</h2>
+            <p>Ajusta el ancho de tu pared, combina colores, activa o quita repisas, torres, luces LED y exporta tu cotización directa hacia nuestro equipo por WhatsApp.</p>
+            <a class="btn btn-primary" href="./configurador/">Lanzar Configurador 3D →</a>
+          </div>
+          <div class="banner-3d-list">
+            <div class="banner-3d-card"><strong>1. Ajusta medidas reales</strong><br />Define ancho y alto exacto de tu pared.</div>
+            <div class="banner-3d-card"><strong>2. Personaliza módulos y colores</strong><br />Mueble flotante, panel alistonado, torres e iluminación LED.</div>
+            <div class="banner-3d-card"><strong>3. Envía a producción</strong><br />Solicita tu cotización o archivo de diseño por WhatsApp.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="instagram">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Proyectos reales en @mobelvzl</h2>
+            <p>Mira videos, reels y trabajos instalados recientemente en Valencia y todo Carabobo.</p>
+          </div>
+          <a class="btn btn-outline" target="_blank" rel="noopener" href="https://www.instagram.com/mobelvzl/">Seguir a @mobelvzl</a>
+        </div>
+        <div class="ig-grid" id="igGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="atencion">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Cobertura, pagos y taller</h2>
+            <p>Atención directa por WhatsApp (+58 422 011 7738) e Instagram (@mobelvzl).</p>
+          </div>
+        </div>
+        <div class="info-cards">
+          <div class="info-card">
+            <h3>Cobertura e instalación</h3>
+            <p>Instalamos en todo el estado Carabobo: Valencia, Naguanagua, San Diego, Guacara, Los Guayos y Libertador. Fuera de Carabobo cotizamos el traslado.</p>
+            <p>Si la pared no está apta y requiere trabajos adicionales para instalar, se cobra un recargo adicional previa revisión.</p>
+          </div>
+          <div class="info-card">
+            <h3>Modalidad de pago y recibo</h3>
+            <ul>
+              <li><strong>60% inicial</strong> para confirmar fabricación y 40% al culminar.</li>
+              <li>Pago Móvil o transferencia bancaria (tasa del día Binance P2P).</li>
+              <li>Efectivo en divisas (USD), Zelle y Binance Pay.</li>
+              <li>Emitimos recibo oficial en PDF tras verificar tu abono.</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h3>Taller y horario</h3>
+            <p><strong>TU STAND CA (möbel)</strong> · RIF: J 29659936 0</p>
+            <p>Av. Maitín entre Comercio y Girardot, San Blas, Edo. Carabobo (Valencia).</p>
+            <p><strong>Horario:</strong> Lunes a sábado de 8:00 a.m. a 5:00 p.m.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="imgModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <img id="modalImg" src="" alt="" />
+      <div class="modal-body">
+        <div>
+          <strong id="modalTitle"></strong>
+          <p id="modalDesc" style="margin:4px 0 0;font-size:13px;color:var(--muted)"></p>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button type="button" class="btn btn-primary btn-sm" id="modalCalc">Calcular para mi espacio</button>
+          <button type="button" class="btn btn-outline btn-sm" id="modalClose">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <strong>möbel · TU STAND CA</strong> (RIF J 29659936 0)<br />
+        WhatsApp: +58 422 011 7738 · Instagram: @mobelvzl · Correo: mobelvenezuela@gmail.com<br />
+        Av. Maitín entre Comercio y Girardot, San Blas, Valencia, Edo. Carabobo.
+      </div>
+      <div class="footer-links">
+        <a href="./configurador/">Configurador 3D</a>
+        <a href="./privacidad.html">Política de Privacidad</a>
+        <a href="./condiciones.html">Condiciones del Servicio</a>
+        <a href="./eliminacion-datos.html">Eliminación de Datos</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>

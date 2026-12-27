@@ -1,0 +1,632 @@
+{
+  "modelos": [
+    {
+      "id": "MOD-01",
+      "nombre": "Centro flotante minimalista (Referencia)",
+      "descripcion": "Referencia en Blanco Ártico + Roble claro. Fabricamos a medida en cualquiera de nuestros 32 colores oficiales.",
+      "medidas_ref": "Desde 1.80m hasta 2.60m",
+      "precio_ref": "A la medida de tu espacio",
+      "imagen": "MOD-01.jpg",
+      "activo": true,
+      "precio_por_metro": 220
+    },
+    {
+      "id": "MOD-02",
+      "nombre": "Centro panel alistonado + LED (Referencia)",
+      "descripcion": "Referencia en Nogal / Roble + Gris grafito. Fabricamos a medida en cualquiera de nuestros 32 colores oficiales.",
+      "medidas_ref": "Desde 2.20m hasta 3.50m",
+      "precio_ref": "A la medida de tu espacio",
+      "imagen": "MOD-02.jpg",
+      "activo": true,
+      "precio_por_metro": 360
+    },
+    {
+      "id": "MOD-03",
+      "nombre": "Centro pared completa modular (Referencia)",
+      "descripcion": "Referencia en Cashmere + Roble claro + LED. Fabricamos a medida en cualquiera de nuestros 32 colores oficiales.",
+      "medidas_ref": "100% a la medida de tu pared",
+      "precio_ref": "A la medida de tu espacio",
+      "imagen": "MOD-03.jpg",
+      "activo": true,
+      "precio_por_metro": 560
+    },
+    {
+      "id": "MOD-04",
+      "nombre": "Centro flotante bicolor (Referencia)",
+      "descripcion": "Referencia en Roble Monteiro + Negro STD. Fabricamos a medida en cualquiera de nuestros 32 colores oficiales.",
+      "medidas_ref": "Desde 1.80m hasta 2.80m",
+      "precio_ref": "A la medida de tu espacio",
+      "imagen": "MOD-04.jpg",
+      "activo": true,
+      "precio_por_metro": 150
+    },
+    {
+      "id": "MOD-05",
+      "nombre": "Centro flotante con nicho central (Referencia)",
+      "descripcion": "Referencia en Cashmere + Artisan. Fabricamos a medida en cualquiera de nuestros 32 colores oficiales.",
+      "medidas_ref": "Desde 2.00m hasta 2.80m",
+      "precio_ref": "A la medida de tu espacio",
+      "imagen": "MOD-05.jpg",
+      "activo": true,
+      "precio_por_metro": 150
+    },
+    {
+      "id": "MOD-06",
+      "nombre": "Centro flotante asimétrico (Referencia)",
+      "descripcion": "Referencia en Lino Antracita + Roble Tostado. Fabricamos a medida en cualquiera de nuestros 32 colores oficiales.",
+      "medidas_ref": "Desde 2.00m hasta 3.00m",
+      "precio_ref": "A la medida de tu espacio",
+      "imagen": "MOD-06.jpg",
+      "activo": true,
+      "precio_por_metro": 320
+    },
+    {
+      "id": "MOD-07",
+      "nombre": "Centro estilo escandinavo (Referencia)",
+      "descripcion": "Referencia en Verde Savia + Niagara Oak. Fabricamos a medida en cualquiera de nuestros 32 colores oficiales.",
+      "medidas_ref": "Desde 1.80m hasta 2.60m",
+      "precio_ref": "A la medida de tu espacio",
+      "imagen": "MOD-07.jpg",
+      "activo": true,
+      "precio_por_metro": 240
+    },
+    {
+      "id": "MOD-08",
+      "nombre": "Centro lujoso con detalle metálico (Referencia)",
+      "descripcion": "Referencia en Azul Midnight + Dorado Brushed. Fabricamos a medida en cualquiera de nuestros 32 colores oficiales.",
+      "medidas_ref": "Desde 2.00m hasta 3.00m",
+      "precio_ref": "A la medida de tu espacio",
+      "imagen": "MOD-08.jpg",
+      "activo": true,
+      "precio_por_metro": 380
+    },
+    {
+      "id": "MOD-09",
+      "nombre": "Centro cálido contemporáneo (Referencia)",
+      "descripcion": "Referencia en Terracota + Lino Crudo. Fabricamos a medida en cualquiera de nuestros 32 colores oficiales.",
+      "medidas_ref": "Desde 2.00m hasta 2.80m",
+      "precio_ref": "A la medida de tu espacio",
+      "imagen": "MOD-09.jpg",
+      "activo": true,
+      "precio_por_metro": 440
+    },
+    {
+      "id": "MOD-10",
+      "nombre": "Centro de líneas rectas (Referencia)",
+      "descripcion": "Referencia en Tortora + Kent. Fabricamos a medida en cualquiera de nuestros 32 colores oficiales.",
+      "medidas_ref": "Desde 1.80m hasta 2.60m",
+      "precio_ref": "A la medida de tu espacio",
+      "imagen": "MOD-10.jpg",
+      "activo": true,
+      "precio_por_metro": 165
+    },
+    {
+      "id": "MOD-11",
+      "nombre": "Centro con repisa superior en L (Referencia)",
+      "descripcion": "Referencia en Brushed Oak + Gris Cristal. Fabricamos a medida en cualquiera de nuestros 32 colores oficiales.",
+      "medidas_ref": "Desde 2.00m hasta 2.80m",
+      "precio_ref": "A la medida de tu espacio",
+      "imagen": "MOD-11.jpg",
+      "activo": true,
+      "precio_por_metro": 460
+    },
+    {
+      "id": "MOD-12",
+      "nombre": "Centro compacto con torre LED (Referencia)",
+      "descripcion": "Referencia en Roble Virginia + Aluminio Brushed. Fabricamos a medida en cualquiera de nuestros 32 colores oficiales.",
+      "medidas_ref": "Ideal para apartamentos (1.60m–2.20m)",
+      "precio_ref": "A la medida de tu espacio",
+      "imagen": "MOD-12.jpg",
+      "activo": true,
+      "precio_por_metro": 360
+    },
+    {
+      "id": "MOD-13",
+      "nombre": "Centro flotante frente acanalado (Referencia)",
+      "descripcion": "Referencia en Blanco STD frente acanalado + zócalo LED cálido sobre Gris Medio. Fabricamos a medida en cualquiera de nuestros 32 colores oficiales.",
+      "medidas_ref": "Desde 1.80m hasta 2.80m",
+      "precio_ref": "A la medida de tu espacio",
+      "imagen": "MOD-13.jpg",
+      "activo": true,
+      "precio_por_metro": 190
+    },
+    {
+      "id": "MOD-14",
+      "nombre": "Centro alistonado Arizona + Negro (Referencia)",
+      "descripcion": "Referencia en panel alistonado Arizona + base flotante Negro STD + LED cálido. Fabricamos a medida en cualquiera de nuestros 32 colores oficiales.",
+      "medidas_ref": "Desde 2.20m hasta 3.40m",
+      "precio_ref": "A la medida de tu espacio",
+      "imagen": "MOD-14.jpg",
+      "activo": true,
+      "precio_por_metro": 380
+    },
+    {
+      "id": "MOD-15",
+      "nombre": "Centro alistonado Roble Jospin (Referencia)",
+      "descripcion": "Referencia en panel alistonado Roble Jospin + base flotante Blanco Ártico. Fabricamos a medida en cualquiera de nuestros 32 colores oficiales.",
+      "medidas_ref": "Desde 2.20m hasta 3.20m",
+      "precio_ref": "A la medida de tu espacio",
+      "imagen": "MOD-15.jpg",
+      "activo": true,
+      "precio_por_metro": 330
+    },
+    {
+      "id": "MOD-16",
+      "nombre": "Centro mármol blanco + alistonado (Referencia)",
+      "descripcion": "Referencia en panel efecto mármol blanco + alistonado Sacramento + LED cálido. Fabricamos a medida en cualquiera de nuestros 32 colores oficiales.",
+      "medidas_ref": "Desde 2.40m hasta 3.60m",
+      "precio_ref": "A la medida de tu espacio",
+      "imagen": "MOD-16.jpg",
+      "activo": true,
+      "precio_por_metro": 440
+    },
+    {
+      "id": "MOD-17",
+      "nombre": "Centro alistonado Inverness oscuro (Referencia)",
+      "descripcion": "Referencia en panel alistonado Inverness oscuro + repisa y acento Dorado Brushed. Fabricamos a medida en cualquiera de nuestros 32 colores oficiales.",
+      "medidas_ref": "Desde 2.20m hasta 3.50m",
+      "precio_ref": "A la medida de tu espacio",
+      "imagen": "MOD-17.jpg",
+      "activo": true,
+      "precio_por_metro": 440
+    },
+    {
+      "id": "MOD-18",
+      "nombre": "Centro alistonado Levo con nichos LED (Referencia)",
+      "descripcion": "Referencia en panel alistonado Levo + nichos verticales laterales retroiluminados. Fabricamos a medida en cualquiera de nuestros 32 colores oficiales.",
+      "medidas_ref": "Desde 2.40m hasta 3.60m",
+      "precio_ref": "A la medida de tu espacio",
+      "imagen": "MOD-18.jpg",
+      "activo": true,
+      "precio_por_metro": 480
+    },
+    {
+      "id": "MOD-19",
+      "nombre": "Centro panel madera cálida + Tortora (Referencia)",
+      "descripcion": "Referencia en panel flotante madera nogal cálida con LED perimetral + consola Tortora. Fabricamos a medida en cualquiera de nuestros 32 colores oficiales.",
+      "medidas_ref": "Desde 2.00m hasta 3.20m",
+      "precio_ref": "A la medida de tu espacio",
+      "imagen": "MOD-19.jpg",
+      "activo": true,
+      "precio_por_metro": 420
+    },
+    {
+      "id": "MOD-20",
+      "nombre": "Centro panel Hoff + Ash Grey (Referencia)",
+      "descripcion": "Referencia en panel Hoff blanco vetado con LED cálido + mueble flotante Ash Grey. Fabricamos a medida en cualquiera de nuestros 32 colores oficiales.",
+      "medidas_ref": "Desde 2.00m hasta 3.00m",
+      "precio_ref": "A la medida de tu espacio",
+      "imagen": "MOD-20.jpg",
+      "activo": true,
+      "precio_por_metro": 400
+    },
+    {
+      "id": "MOD-21",
+      "nombre": "Centro Lino Blanco + listones Niagara Oak (Referencia)",
+      "descripcion": "Referencia en panel liso Lino Blanco + listones laterales Niagara Oak + LED vertical. Fabricamos a medida en cualquiera de nuestros 32 colores oficiales.",
+      "medidas_ref": "Desde 2.20m hasta 3.40m",
+      "precio_ref": "A la medida de tu espacio",
+      "imagen": "MOD-21.jpg",
+      "activo": true,
+      "precio_por_metro": 360
+    },
+    {
+      "id": "MOD-22",
+      "nombre": "Centro alistonado doble tono (Referencia)",
+      "descripcion": "Referencia en alistonado Artisan + panel y consola Lino Antracita + LED cálido. Fabricamos a medida en cualquiera de nuestros 32 colores oficiales.",
+      "medidas_ref": "Desde 2.40m hasta 3.60m",
+      "precio_ref": "A la medida de tu espacio",
+      "imagen": "MOD-22.jpg",
+      "activo": true,
+      "precio_por_metro": 460
+    },
+    {
+      "id": "MOD-23",
+      "nombre": "Centro con chimenea lineal (Referencia)",
+      "descripcion": "Referencia en panel vertical con chimenea eléctrica lineal + Roble Tostado. Fabricamos a medida en cualquiera de nuestros 32 colores oficiales.",
+      "medidas_ref": "Desde 2.20m hasta 3.50m (alto techo)",
+      "precio_ref": "A la medida de tu espacio",
+      "imagen": "MOD-23.jpg",
+      "activo": true,
+      "precio_por_metro": 680
+    },
+    {
+      "id": "MOD-24",
+      "nombre": "Centro panel curvo orgánico LED (Referencia)",
+      "descripcion": "Referencia en panel curvo moderno Cashmere + tiras LED cálidas perimetrales. Fabricamos a medida en cualquiera de nuestros 32 colores oficiales.",
+      "medidas_ref": "Desde 2.20m hasta 3.40m",
+      "precio_ref": "A la medida de tu espacio",
+      "imagen": "MOD-24.jpg",
+      "activo": true,
+      "precio_por_metro": 500
+    },
+    {
+      "id": "MOD-25",
+      "nombre": "Pared completa con biblioteca (Referencia)",
+      "descripcion": "Referencia en Blanco STD + biblioteca lateral Roble Monteiro con LED cálido. Fabricamos a medida en cualquiera de nuestros 32 colores oficiales.",
+      "medidas_ref": "Desde 2.60m hasta 4.00m",
+      "precio_ref": "A la medida de tu espacio",
+      "imagen": "MOD-25.jpg",
+      "activo": true,
+      "precio_por_metro": 620
+    },
+    {
+      "id": "MOD-26",
+      "nombre": "Pared completa con vitrina LED (Referencia)",
+      "descripcion": "Referencia en Negro STD + vitrina iluminada cristal ahumado y fondo Artisan. Fabricamos a medida en cualquiera de nuestros 32 colores oficiales.",
+      "medidas_ref": "Desde 2.60m hasta 3.80m",
+      "precio_ref": "A la medida de tu espacio",
+      "imagen": "MOD-26.jpg",
+      "activo": true,
+      "precio_por_metro": 700
+    },
+    {
+      "id": "MOD-27",
+      "nombre": "Pared completa con chimenea lineal (Referencia)",
+      "descripcion": "Referencia en columna Gris Cristal + chimenea lineal y laterales Kent. Fabricamos a medida en cualquiera de nuestros 32 colores oficiales.",
+      "medidas_ref": "Desde 2.80m hasta 4.20m",
+      "precio_ref": "A la medida de tu espacio",
+      "imagen": "MOD-27.jpg",
+      "activo": true,
+      "precio_por_metro": 750
+    },
+    {
+      "id": "MOD-28",
+      "nombre": "Pared completa hotel boutique (Referencia)",
+      "descripcion": "Referencia en Inverness expreso oscuro + perfiles y nichos Dorado Brushed. Fabricamos a medida en cualquiera de nuestros 32 colores oficiales.",
+      "medidas_ref": "Desde 2.80m hasta 4.20m",
+      "precio_ref": "A la medida de tu espacio",
+      "imagen": "MOD-28.jpg",
+      "activo": true,
+      "precio_por_metro": 700
+    },
+    {
+      "id": "MOD-29",
+      "nombre": "Pared completa con módulo bar (Referencia)",
+      "descripcion": "Referencia en Callahan oscuro + módulo bar iluminado en Lino Crudo. Fabricamos a medida en cualquiera de nuestros 32 colores oficiales.",
+      "medidas_ref": "Desde 2.80m hasta 4.00m",
+      "precio_ref": "A la medida de tu espacio",
+      "imagen": "MOD-29.jpg",
+      "activo": true,
+      "precio_por_metro": 660
+    },
+    {
+      "id": "MOD-30",
+      "nombre": "Pared completa minimalista oculta (Referencia)",
+      "descripcion": "Referencia en Cashmere mate con puertas push lisas y LED inferior cálido. Fabricamos a medida en cualquiera de nuestros 32 colores oficiales.",
+      "medidas_ref": "100% a la medida de tu pared",
+      "precio_ref": "A la medida de tu espacio",
+      "imagen": "MOD-30.jpg",
+      "activo": true,
+      "precio_por_metro": 560
+    },
+    {
+      "id": "MOD-31",
+      "nombre": "Pared completa esquinera en L (Referencia)",
+      "descripcion": "Referencia esquinera en Roble Virginia + módulos bajos y columna Tortora. Fabricamos a medida en cualquiera de nuestros 32 colores oficiales.",
+      "medidas_ref": "Esquina en L 100% a medida",
+      "precio_ref": "A la medida de tu espacio",
+      "imagen": "MOD-31.jpg",
+      "activo": true,
+      "precio_por_metro": 720
+    },
+    {
+      "id": "MOD-32",
+      "nombre": "Pared completa con escritorio (Referencia)",
+      "descripcion": "Referencia en Niagara Oak + módulos y alacenas Verde Savia con home office. Fabricamos a medida en cualquiera de nuestros 32 colores oficiales.",
+      "medidas_ref": "Desde 2.80m hasta 4.00m",
+      "precio_ref": "A la medida de tu espacio",
+      "imagen": "MOD-32.jpg",
+      "activo": true,
+      "precio_por_metro": 640
+    },
+    {
+      "id": "MOD-33",
+      "nombre": "Pared completa doble altura (Referencia)",
+      "descripcion": "Referencia alto techo en Arizona alistonado + panel y consola Gris Medio. Fabricamos a medida en cualquiera de nuestros 32 colores oficiales.",
+      "medidas_ref": "Ideal para doble altura / techos altos",
+      "precio_ref": "A la medida de tu espacio",
+      "imagen": "MOD-33.jpg",
+      "activo": true,
+      "precio_por_metro": 750
+    },
+    {
+      "id": "MOD-34",
+      "nombre": "Pared completa TV + repisas (Referencia)",
+      "descripcion": "Referencia en Blanco Ártico + consola y columna Azul Midnight con LED. Fabricamos a medida en cualquiera de nuestros 32 colores oficiales.",
+      "medidas_ref": "Desde 2.40m hasta 3.60m",
+      "precio_ref": "A la medida de tu espacio",
+      "imagen": "MOD-34.jpg",
+      "activo": true,
+      "precio_por_metro": 600
+    },
+    {
+      "id": "MOD-35",
+      "nombre": "Pared completa vidrio ahumado (Referencia)",
+      "descripcion": "Referencia en Lino Antracita + vitrinas de vidrio ahumado y Aluminio Brushed. Fabricamos a medida en cualquiera de nuestros 32 colores oficiales.",
+      "medidas_ref": "Desde 2.80m hasta 4.20m",
+      "precio_ref": "A la medida de tu espacio",
+      "imagen": "MOD-35.jpg",
+      "activo": true,
+      "precio_por_metro": 750
+    },
+    {
+      "id": "MOD-36",
+      "nombre": "Cocina modular lineal moderna (Referencia)",
+      "descripcion": "Referencia en Blanco Ártico + torre y repisa Roble Monteiro con LED. Fabricamos a medida en cualquiera de nuestros 32 colores oficiales.",
+      "medidas_ref": "Cocina lineal modular a medida",
+      "precio_ref": "A la medida de tu espacio",
+      "imagen": "MOD-36.jpg",
+      "activo": true,
+      "precio_por_metro": 580
+    },
+    {
+      "id": "MOD-37",
+      "nombre": "Cocina modular en L con LED (Referencia)",
+      "descripcion": "Referencia en Cashmere mate + repisas y torre Artisan con LED bajo alacena. Fabricamos a medida en cualquiera de nuestros 32 colores oficiales.",
+      "medidas_ref": "Cocina en L modular a medida",
+      "precio_ref": "A la medida de tu espacio",
+      "imagen": "MOD-37.jpg",
+      "activo": true,
+      "precio_por_metro": 720
+    }
+  ],
+  "colores": [
+    {
+      "id": "COL-01",
+      "nombre": "Aluminio Brushed",
+      "acabado": "Muestra oficial möbel",
+      "imagen": "colores/Aluminio-Brushed.webp",
+      "hex": "#c9a67c",
+      "disponible": true
+    },
+    {
+      "id": "COL-02",
+      "nombre": "Arena STD",
+      "acabado": "Muestra oficial möbel",
+      "imagen": "colores/Arena-STD.webp",
+      "hex": "#c9a67c",
+      "disponible": true
+    },
+    {
+      "id": "COL-03",
+      "nombre": "Arizona",
+      "acabado": "Muestra oficial möbel",
+      "imagen": "colores/Arizona.webp",
+      "hex": "#c9a67c",
+      "disponible": true
+    },
+    {
+      "id": "COL-04",
+      "nombre": "Artisan",
+      "acabado": "Muestra oficial möbel",
+      "imagen": "colores/Artisan.webp",
+      "hex": "#c9a67c",
+      "disponible": true
+    },
+    {
+      "id": "COL-05",
+      "nombre": "Ash Grey",
+      "acabado": "Muestra oficial möbel",
+      "imagen": "colores/Ash-Grey.webp",
+      "hex": "#c9a67c",
+      "disponible": true
+    },
+    {
+      "id": "COL-06",
+      "nombre": "Austin",
+      "acabado": "Muestra oficial möbel",
+      "imagen": "colores/Austin.webp",
+      "hex": "#c9a67c",
+      "disponible": true
+    },
+    {
+      "id": "COL-07",
+      "nombre": "Azul Midnight",
+      "acabado": "Muestra oficial möbel",
+      "imagen": "colores/Azul-Midnight.webp",
+      "hex": "#c9a67c",
+      "disponible": true
+    },
+    {
+      "id": "COL-08",
+      "nombre": "Blanco STD",
+      "acabado": "Muestra oficial möbel",
+      "imagen": "colores/Blanco-STD.webp",
+      "hex": "#c9a67c",
+      "disponible": true
+    },
+    {
+      "id": "COL-09",
+      "nombre": "Blanco Ártico",
+      "acabado": "Muestra oficial möbel",
+      "imagen": "colores/Blanco-Artico.webp",
+      "hex": "#c9a67c",
+      "disponible": true
+    },
+    {
+      "id": "COL-10",
+      "nombre": "Brushed Oak",
+      "acabado": "Muestra oficial möbel",
+      "imagen": "colores/Brushed-Oak.webp",
+      "hex": "#c9a67c",
+      "disponible": true
+    },
+    {
+      "id": "COL-11",
+      "nombre": "Callahan",
+      "acabado": "Muestra oficial möbel",
+      "imagen": "colores/Callahan.webp",
+      "hex": "#c9a67c",
+      "disponible": true
+    },
+    {
+      "id": "COL-12",
+      "nombre": "Cashmere",
+      "acabado": "Muestra oficial möbel",
+      "imagen": "colores/Cashmere.webp",
+      "hex": "#c9a67c",
+      "disponible": true
+    },
+    {
+      "id": "COL-13",
+      "nombre": "Dorado Brushed",
+      "acabado": "Muestra oficial möbel",
+      "imagen": "colores/Dorado-Brushed.webp",
+      "hex": "#c9a67c",
+      "disponible": true
+    },
+    {
+      "id": "COL-14",
+      "nombre": "Gris Cristal",
+      "acabado": "Muestra oficial möbel",
+      "imagen": "colores/Gris-Cristal.webp",
+      "hex": "#c9a67c",
+      "disponible": true
+    },
+    {
+      "id": "COL-15",
+      "nombre": "Gris Medio",
+      "acabado": "Muestra oficial möbel",
+      "imagen": "colores/Gris-Medio.webp",
+      "hex": "#c9a67c",
+      "disponible": true
+    },
+    {
+      "id": "COL-16",
+      "nombre": "Hoff",
+      "acabado": "Muestra oficial möbel",
+      "imagen": "colores/Hoff.webp",
+      "hex": "#c9a67c",
+      "disponible": true
+    },
+    {
+      "id": "COL-17",
+      "nombre": "Inverness",
+      "acabado": "Muestra oficial möbel",
+      "imagen": "colores/Inverness.webp",
+      "hex": "#c9a67c",
+      "disponible": true
+    },
+    {
+      "id": "COL-18",
+      "nombre": "Kent",
+      "acabado": "Muestra oficial möbel",
+      "imagen": "colores/Kent.webp",
+      "hex": "#c9a67c",
+      "disponible": true
+    },
+    {
+      "id": "COL-19",
+      "nombre": "Levo",
+      "acabado": "Muestra oficial möbel",
+      "imagen": "colores/Levo.webp",
+      "hex": "#c9a67c",
+      "disponible": true
+    },
+    {
+      "id": "COL-20",
+      "nombre": "Lino Antracita",
+      "acabado": "Muestra oficial möbel",
+      "imagen": "colores/Lino-Antracita.webp",
+      "hex": "#c9a67c",
+      "disponible": true
+    },
+    {
+      "id": "COL-21",
+      "nombre": "Lino Blanco",
+      "acabado": "Muestra oficial möbel",
+      "imagen": "colores/Lino-Blanco.webp",
+      "hex": "#c9a67c",
+      "disponible": true
+    },
+    {
+      "id": "COL-22",
+      "nombre": "Lino Crudo",
+      "acabado": "Muestra oficial möbel",
+      "imagen": "colores/Lino-Crudo.webp",
+      "hex": "#c9a67c",
+      "disponible": true
+    },
+    {
+      "id": "COL-23",
+      "nombre": "Negro STD",
+      "acabado": "Muestra oficial möbel",
+      "imagen": "colores/Negro-STD.webp",
+      "hex": "#c9a67c",
+      "disponible": true
+    },
+    {
+      "id": "COL-24",
+      "nombre": "Niagara Oak",
+      "acabado": "Muestra oficial möbel",
+      "imagen": "colores/Niagara-Oak.webp",
+      "hex": "#c9a67c",
+      "disponible": true
+    },
+    {
+      "id": "COL-25",
+      "nombre": "Roble Jospin",
+      "acabado": "Muestra oficial möbel",
+      "imagen": "colores/Roble-Jospin.webp",
+      "hex": "#c9a67c",
+      "disponible": true
+    },
+    {
+      "id": "COL-26",
+      "nombre": "Roble Monteiro",
+      "acabado": "Muestra oficial möbel",
+      "imagen": "colores/Roble-Monteiro.webp",
+      "hex": "#c9a67c",
+      "disponible": true
+    },
+    {
+      "id": "COL-27",
+      "nombre": "Roble Tostado",
+      "acabado": "Muestra oficial möbel",
+      "imagen": "colores/Roble-Tostado.webp",
+      "hex": "#c9a67c",
+      "disponible": true
+    },
+    {
+      "id": "COL-28",
+      "nombre": "Roble Virginia",
+      "acabado": "Muestra oficial möbel",
+      "imagen": "colores/Roble-Virginia.webp",
+      "hex": "#c9a67c",
+      "disponible": true
+    },
+    {
+      "id": "COL-29",
+      "nombre": "Sacramento",
+      "acabado": "Muestra oficial möbel",
+      "imagen": "colores/Sacramento.webp",
+      "hex": "#c9a67c",
+      "disponible": true
+    },
+    {
+      "id": "COL-30",
+      "nombre": "Terracota",
+      "acabado": "Muestra oficial möbel",
+      "imagen": "colores/TERRACOTA.webp",
+      "hex": "#c9a67c",
+      "disponible": true
+    },
+    {
+      "id": "COL-31",
+      "nombre": "Tortora",
+      "acabado": "Muestra oficial möbel",
+      "imagen": "colores/Tortora.webp",
+      "hex": "#c9a67c",
+      "disponible": true
+    },
+    {
+      "id": "COL-32",
+      "nombre": "Verde Savia",
+      "acabado": "Muestra oficial möbel",
+      "imagen": "colores/Verde-Savia.webp",
+      "hex": "#c9a67c",
+      "disponible": true
+    }
+  ]
+}
