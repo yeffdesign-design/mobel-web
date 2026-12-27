@@ -1,4 +1,5 @@
 const WHATSAPP_NUM = "584220117738";
+const ASSET_BASE = window.MOBEL_ASSET_BASE || ".";
 const IG_POSTS = [
   { tipo: "Proyecto real", tema: "Diseño de mobiliario instalado en Valencia, Carabobo", url: "https://www.instagram.com/p/Dg01oqnFtsr/" },
   { tipo: "Reel", tema: "Crea tu centro de entretenimiento 100% a tu gusto", url: "https://www.instagram.com/reel/DffvknjKgWZ/" },
@@ -10,6 +11,10 @@ const IG_POSTS = [
 let CATALOG = { modelos: [], colores: [] };
 let activeCategory = "todos";
 let showAllModels = false;
+
+function asset(path) {
+  return `${ASSET_BASE.replace(/\/$/, "")}/${path.replace(/^\.?\//, "")}`;
+}
 
 function classifyModel(m) {
   const txt = `${m.nombre || ""} ${m.descripcion || ""}`.toLowerCase();
@@ -23,6 +28,74 @@ function waUrl(message) {
   return `https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(message)}`;
 }
 
+function setupStatementWords() {
+  const el = document.getElementById("statementWords");
+  if (!el) return;
+  const words = ["Diseño", "a", "la", "medida", "que", "transforma", "cada", "pared", "en", "todo", "Carabobo."];
+  el.innerHTML = words
+    .map((w, i) => `<span class="w">${w}</span>${i < words.length - 1 ? '<span class="w sep">·</span>' : ""}`)
+    .join("");
+
+  const spans = Array.from(el.querySelectorAll(".w"));
+  const updateLit = () => {
+    const rect = el.getBoundingClientRect();
+    const vh = window.innerHeight || 800;
+    const progress = Math.max(0, Math.min(1, (vh * 0.82 - rect.top) / (rect.height + vh * 0.35)));
+    const activeCount = Math.ceil(progress * spans.length);
+    spans.forEach((sp, idx) => sp.classList.toggle("lit", idx < activeCount));
+  };
+  window.addEventListener("scroll", updateLit, { passive: true });
+  updateLit();
+}
+
+function setupHeroStage() {
+  const tabs = document.querySelectorAll("#stageTabs .stage-tab");
+  const renderStage = (id) => {
+    const m = CATALOG.modelos.find((x) => x.id === id) || CATALOG.modelos[0];
+    if (!m) return;
+    const title = (m.nombre || m.id).replace(/\s*\(Referencia\)\s*/i, "");
+    const price = Math.round(2.4 * Number(m.precio_por_metro || 250));
+    const catMap = { flotante: "Mueble flotante", led: "Panel con LED", pared: "Pared completa", cocina: "Cocina modular" };
+    document.getElementById("stageImg").src = asset(`assets/catalogo/${m.imagen}`);
+    document.getElementById("stageBadge").textContent = `${m.id} · Selección activa`;
+    document.getElementById("stageTitle").textContent = title;
+    document.getElementById("stageCat").textContent = catMap[classifyModel(m)] || "A medida";
+    document.getElementById("stagePrice").textContent = `$${price} USD (ref.)`;
+    const frame = document.getElementById("stageCadFrame");
+    frame.style.transform = "scale(0.97)";
+    requestAnimationFrame(() => { frame.style.transform = "scale(1)"; });
+  };
+
+  tabs.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      tabs.forEach((t) => t.classList.remove("active"));
+      btn.classList.add("active");
+      renderStage(btn.dataset.stage);
+    });
+  });
+  renderStage("MOD-04");
+}
+
+function renderMarquee() {
+  const track = document.getElementById("marqueeTrack");
+  if (!track || !CATALOG.modelos.length) return;
+  const sample = CATALOG.modelos.slice(0, 14);
+  const cardsHtml = [...sample, ...sample]
+    .map((m) => {
+      const title = (m.nombre || m.id).replace(/\s*\(Referencia\)\s*/i, "");
+      return `
+        <div class="marquee-card" onclick="openLightbox('${m.id}')">
+          <img src="${asset(`assets/catalogo/${m.imagen}`)}" alt="${title}" loading="lazy" />
+          <div class="marquee-meta">
+            <span>${m.id}</span>
+            <span>A medida →</span>
+          </div>
+        </div>`;
+    })
+    .join("");
+  track.innerHTML = cardsHtml;
+}
+
 function updateQuote() {
   const selModel = document.getElementById("qModel");
   const selColor = document.getElementById("qColor");
@@ -32,11 +105,11 @@ function updateQuote() {
   const model = CATALOG.modelos.find((x) => x.id === selModel.value) || CATALOG.modelos[0];
   if (!model) return;
 
-  const width = Math.max(1.0, Math.min(8.0, parseFloat(widthInput.value) || 2.2));
+  const width = Math.max(1.0, Math.min(8.0, parseFloat(widthInput.value) || 2.4));
   const rate = Number(model.precio_por_metro || 250);
   const total = Math.round(width * rate);
 
-  document.getElementById("qImg").src = `./assets/catalogo/${model.imagen}`;
+  document.getElementById("qImg").src = asset(`assets/catalogo/${model.imagen}`);
   document.getElementById("qImg").alt = model.nombre;
   document.getElementById("qName").textContent = `${model.id} · ${model.nombre.replace(/\s*\(Referencia\)\s*/i, "")}`;
   document.getElementById("qDesc").textContent = model.descripcion || "";
@@ -59,14 +132,14 @@ function renderCatalog() {
       const quoteMsg = `Hola möbel, quiero cotizar el diseño ${m.id} (${cleanTitle}) para mi espacio.`;
       return `
         <article class="model-card">
-          <img src="./assets/catalogo/${m.imagen}" alt="${cleanTitle}" loading="lazy" onclick="openLightbox('${m.id}')" />
+          <img src="${asset(`assets/catalogo/${m.imagen}`)}" alt="${cleanTitle}" loading="lazy" onclick="openLightbox('${m.id}')" />
           <div class="model-body">
             <span class="model-id">${m.id}</span>
             <h3 class="model-title">${cleanTitle}</h3>
             <p class="model-meta">${m.medidas_ref || "100% a la medida de tu espacio"}</p>
             <div class="model-actions">
-              <button type="button" class="btn btn-outline btn-sm" onclick="selectForQuote('${m.id}')">Calcular medida</button>
-              <a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="${waUrl(quoteMsg)}">Cotizar</a>
+              <button type="button" class="pill-btn pill-light pill-sm" onclick="selectForQuote('${m.id}')">Calcular</button>
+              <a class="pill-btn pill-wa pill-sm" target="_blank" rel="noopener" href="${waUrl(quoteMsg)}">Cotizar</a>
             </div>
           </div>
         </article>`;
@@ -88,14 +161,12 @@ function renderColors() {
   wrap.innerHTML = CATALOG.colores
     .map((c) => `
       <button type="button" class="swatch" onclick="pickColor('${c.nombre.replace(/'/g, "\\'")}')">
-        <img src="./assets/${c.imagen}" alt="${c.nombre}" loading="lazy" />
+        <img src="${asset(`assets/${c.imagen}`)}" alt="${c.nombre}" loading="lazy" />
         <span>${c.nombre}</span>
       </button>`)
     .join("");
 
-  selColor.innerHTML = CATALOG.colores
-    .map((c) => `<option value="${c.nombre}">${c.nombre}</option>`)
-    .join("");
+  selColor.innerHTML = CATALOG.colores.map((c) => `<option value="${c.nombre}">${c.nombre}</option>`).join("");
 }
 
 function renderIgPosts() {
@@ -103,9 +174,26 @@ function renderIgPosts() {
   wrap.innerHTML = IG_POSTS.map((p) => `
     <a class="ig-card" href="${p.url}" target="_blank" rel="noopener">
       <span class="ig-badge">${p.tipo} · @mobelvzl</span>
-      <strong>${p.tema}</strong>
-      <span style="font-size:13px;color:var(--accent)">Ver en Instagram →</span>
+      <strong style="font-size:15px">${p.tema}</strong>
+      <span style="font-size:13px;color:var(--violet);font-weight:600;margin-top:auto">Ver en Instagram →</span>
     </a>`).join("");
+}
+
+function setupScrollReveal() {
+  const navPill = document.getElementById("navPill");
+  window.addEventListener("scroll", () => {
+    if (navPill) navPill.classList.toggle("scrolled", window.scrollY > 24);
+  }, { passive: true });
+
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) {
+        e.target.classList.add("in");
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll(".reveal").forEach((el) => obs.observe(el));
 }
 
 window.selectForQuote = (id) => {
@@ -124,7 +212,7 @@ window.openLightbox = (id) => {
   const m = CATALOG.modelos.find((x) => x.id === id);
   if (!m) return;
   const cleanTitle = (m.nombre || m.id).replace(/\s*\(Referencia\)\s*/i, "");
-  document.getElementById("modalImg").src = `./assets/catalogo/${m.imagen}`;
+  document.getElementById("modalImg").src = asset(`assets/catalogo/${m.imagen}`);
   document.getElementById("modalTitle").textContent = `${m.id} · ${cleanTitle}`;
   document.getElementById("modalDesc").textContent = m.descripcion || "";
   document.getElementById("modalCalc").onclick = () => {
@@ -139,14 +227,18 @@ function closeLightbox() {
 }
 
 async function init() {
+  setupStatementWords();
+  setupScrollReveal();
   renderIgPosts();
   try {
-    const res = await fetch("./data/catalogo.json");
+    const res = await fetch(asset("data/catalogo.json"));
     CATALOG = await res.json();
     const selModel = document.getElementById("qModel");
     selModel.innerHTML = CATALOG.modelos
       .map((m) => `<option value="${m.id}">${m.id} — ${m.nombre.replace(/\s*\(Referencia\)\s*/i, "")}</option>`)
       .join("");
+    setupHeroStage();
+    renderMarquee();
     renderColors();
     renderCatalog();
     updateQuote();
