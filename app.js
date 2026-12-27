@@ -1,12 +1,42 @@
 const WHATSAPP_NUM = "584220117738";
 const ASSET_BASE = window.MOBEL_ASSET_BASE || ".";
 const IG_POSTS = [
-  { tipo: "Proyecto real", tema: "Diseño de mobiliario instalado en Valencia, Carabobo", url: "https://www.instagram.com/p/Dg01oqnFtsr/" },
+  { tipo: "Proyecto real", tema: "Diseño de mobiliario instalado a medida en Valencia", url: "https://www.instagram.com/p/Dg01oqnFtsr/" },
   { tipo: "Reel", tema: "Crea tu centro de entretenimiento 100% a tu gusto", url: "https://www.instagram.com/reel/DffvknjKgWZ/" },
   { tipo: "Carrusel", tema: "Modelo Essenzza: wallpanel gris claro + mueble flotante gris oscuro", url: "https://www.instagram.com/p/DeXhlkzlufT/" },
   { tipo: "Reel", tema: "Cocinas modernas de alta gama a la medida", url: "https://www.instagram.com/reel/DdXg__aKO5K/" },
   { tipo: "Reel", tema: "Detalles de fabricación y acabados möbel", url: "https://www.instagram.com/reel/Dc62pBJq0bs/" }
 ];
+
+const STAGE_DETAILS = {
+  "MOD-02": {
+    badge: "MOD-02 · Línea principal",
+    chip: "Carpintería + LED",
+    title: "Centros de entretenimiento a medida",
+    cat: "Flotantes, paneles y pared completa",
+    mat: "Melamina arquitectónica + LED",
+    dims: "240 cm ancho × a medida",
+    sub: "Referencia estimada (espacio 2.40 m)"
+  },
+  "MOD-37": {
+    badge: "MOD-37 · Cocinas y clósets",
+    chip: "Diseño modular",
+    title: "Cocinas integrales y clósets a medida",
+    cat: "Alacenas, islas, torres y vestidores",
+    mat: "Herrajes de cierre suave + melamina",
+    dims: "Distribución 100% personalizada",
+    sub: "Referencia estimada (módulo base 2.40 m)"
+  },
+  "MOD-32": {
+    badge: "MOD-32 · Proyectos integrales",
+    chip: "Carpintería + Herrería",
+    title: "Stands para eventos y herrería",
+    cat: "Stands, locales y estructuras metálicas",
+    mat: "Madera, melamina y hierro soldado",
+    dims: "Proyecto llave en mano a medida",
+    sub: "Referencia estimada (módulo 2.40 m)"
+  }
+};
 
 let CATALOG = { modelos: [], colores: [] };
 let activeCategory = "todos";
@@ -18,7 +48,7 @@ function asset(path) {
 
 function classifyModel(m) {
   const txt = `${m.nombre || ""} ${m.descripcion || ""}`.toLowerCase();
-  if (txt.includes("cocina") || txt.includes("alacena") || txt.includes("barra")) return "cocina";
+  if (txt.includes("cocina") || txt.includes("alacena") || txt.includes("barra") || txt.includes("closet")) return "cocina";
   if (txt.includes("pared completa") || txt.includes("modular") || txt.includes("torre")) return "pared";
   if (txt.includes("led") || txt.includes("alistonado") || txt.includes("panel")) return "led";
   return "flotante";
@@ -31,7 +61,7 @@ function waUrl(message) {
 function setupStatementWords() {
   const el = document.getElementById("statementWords");
   if (!el) return;
-  const words = ["Diseño", "a", "la", "medida", "que", "transforma", "cada", "pared", "en", "todo", "Carabobo."];
+  const words = ["Centros", "de", "TV,", "cocinas,", "clósets,", "stands", "y", "herrería", "a", "la", "medida."];
   el.innerHTML = words
     .map((w, i) => `<span class="w">${w}</span>${i < words.length - 1 ? '<span class="w sep">·</span>' : ""}`)
     .join("");
@@ -53,14 +83,17 @@ function setupHeroStage() {
   const renderStage = (id) => {
     const m = CATALOG.modelos.find((x) => x.id === id) || CATALOG.modelos[0];
     if (!m) return;
-    const title = (m.nombre || m.id).replace(/\s*\(Referencia\)\s*/i, "");
+    const info = STAGE_DETAILS[id] || STAGE_DETAILS["MOD-02"];
     const price = Math.round(2.4 * Number(m.precio_por_metro || 250));
-    const catMap = { flotante: "Mueble flotante", led: "Panel con LED", pared: "Pared completa", cocina: "Cocina modular" };
     document.getElementById("stageImg").src = asset(`assets/catalogo/${m.imagen}`);
-    document.getElementById("stageBadge").textContent = `${m.id} · Selección activa`;
-    document.getElementById("stageTitle").textContent = title;
-    document.getElementById("stageCat").textContent = catMap[classifyModel(m)] || "A medida";
-    document.getElementById("stagePrice").textContent = `$${price} USD (ref.)`;
+    document.getElementById("stageBadge").textContent = info.badge;
+    document.getElementById("stageChip").textContent = info.chip;
+    document.getElementById("stageTitle").textContent = info.title;
+    document.getElementById("stageCat").textContent = info.cat;
+    document.getElementById("stageMat").textContent = info.mat;
+    document.getElementById("stageDims").textContent = info.dims;
+    document.getElementById("stageSub").textContent = info.sub;
+    document.getElementById("stagePrice").textContent = `$${price} USD`;
     const frame = document.getElementById("stageCadFrame");
     frame.style.transform = "scale(0.97)";
     requestAnimationFrame(() => { frame.style.transform = "scale(1)"; });
@@ -73,13 +106,16 @@ function setupHeroStage() {
       renderStage(btn.dataset.stage);
     });
   });
-  renderStage("MOD-04");
+  renderStage("MOD-02");
 }
 
 function renderMarquee() {
   const track = document.getElementById("marqueeTrack");
   if (!track || !CATALOG.modelos.length) return;
-  const sample = CATALOG.modelos.slice(0, 14);
+  const sample = [
+    ...CATALOG.modelos.slice(0, 11),
+    ...CATALOG.modelos.filter((m) => ["MOD-32", "MOD-36", "MOD-37"].includes(m.id))
+  ];
   const cardsHtml = [...sample, ...sample]
     .map((m) => {
       const title = (m.nombre || m.id).replace(/\s*\(Referencia\)\s*/i, "");
@@ -116,8 +152,8 @@ function updateQuote() {
   document.getElementById("qTotal").textContent = `$${total} USD (ref.)`;
 
   const colorName = selColor.value || "Por definir";
-  const city = cityInput.value || "Valencia, Carabobo";
-  const msg = `Hola möbel, me interesa el diseño ${model.id} para un espacio de ${width.toFixed(2)} m de ancho, acabado ${colorName}, instalación en ${city}. ¿Podemos confirmar detalles y medidas?`;
+  const city = cityInput.value || "Valencia";
+  const msg = `Hola möbel, me interesa el diseño ${model.id} para un espacio de ${width.toFixed(2)} m de ancho, acabado ${colorName}, proyecto en ${city}. ¿Podemos confirmar detalles y medidas?`;
   document.getElementById("qWaBtn").href = waUrl(msg);
 }
 
