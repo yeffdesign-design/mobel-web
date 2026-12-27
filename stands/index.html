@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>Configurador 3D de Stands Corporativos — möbel</title>
+<link rel="icon" type="image/png" href="../assets/brand/mobel-icon-1024.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" />
+<style>
+:root{
+  --bg:#f2f1f3;--surface:#ffffff;--surface2:#f8f8f9;--ink:#19171c;--muted:#6e6e73;--line:#e5e4e7;
+  --accent:#7a40ed;--sky:#00a8ff;--lime:#f5ff63;--stage:#14171a;
+  --display:'Plus Jakarta Sans','Inter',system-ui,sans-serif;--body:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.45 var(--body);padding-bottom:110px}
+header.top{max-width:1360px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.logo{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.logo img{height:24px;width:auto;display:block}
+.cfg-switch{display:flex;gap:6px;flex-wrap:wrap;background:#fff;padding:5px;border-radius:999px;border:1px solid var(--line)}
+.cfg-switch a{text-decoration:none;color:var(--muted);font:600 13px var(--body);padding:7px 14px;border-radius:999px;transition:all .16s}
+.cfg-switch a:hover{color:var(--ink);background:var(--bg)}
+.cfg-switch a.on{background:var(--ink);color:#fff}
+.app{max-width:1360px;margin:0 auto;padding:0 16px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:18px;align-items:start}
+.stage{position:sticky;top:12px;background:var(--stage);border-radius:24px;overflow:hidden;border:1px solid rgba(255,255,255,.1)}
+#view{display:block;width:100%;height:min(74vh,700px);touch-action:none;cursor:grab}
+#view:active{cursor:grabbing}
+.stage .bar{position:absolute;left:12px;right:12px;top:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;pointer-events:none}
+.stage .bar>*{pointer-events:auto}
+.chip{background:rgba(20,23,26,.78);color:#eef1f2;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:7px 13px;font:600 12.5px var(--body);backdrop-filter:blur(8px);cursor:pointer}
+.chip.on{background:#fff;color:var(--ink)}
+.amb{margin-left:auto;display:flex;align-items:center;gap:8px;cursor:default}
+.amb input{width:95px;accent-color:var(--lime)}
+.hud-bottom{position:absolute;left:12px;right:12px;bottom:12px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;pointer-events:none}
+.hud-pill{background:rgba(20,23,26,.8);color:#f3f2f6;border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:6px 12px;font-size:12px;backdrop-filter:blur(8px)}
+.panel{display:flex;flex-direction:column;gap:12px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--surface);padding:6px;border-radius:16px;border:1px solid var(--line)}
+.step-btn{border:0;background:transparent;color:var(--muted);padding:10px 8px;border-radius:11px;font:600 13px var(--body);cursor:pointer}
+.step-btn.on{background:var(--ink);color:#fff}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px}
+.card h2{font:700 16px/1.2 var(--display);margin:0 0 12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label.f{display:block;font-size:12px;color:var(--muted);font-weight:500}
+label.f>span{display:block;margin-bottom:4px}
+input[type=number],input[type=text],select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface2);color:var(--ink);font:inherit}
+.chk{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:500;padding:4px 0;cursor:pointer}
+.chk input{width:17px;height:17px;accent-color:var(--accent)}
+.sws{display:flex;gap:7px;flex-wrap:wrap;margin-top:6px}
+.sws button{width:28px;height:28px;border-radius:50%;border:2px solid transparent;box-shadow:0 0 0 1px rgba(0,0,0,.18);cursor:pointer;padding:0;background-size:cover;background-position:center}
+.sws button.on{border-color:#fff;box-shadow:0 0 0 2.5px var(--accent);transform:scale(1.08)}
+.spec-list{display:grid;gap:7px;font-size:13px}
+.spec-list div{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)}
+.tot{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:10px 16px;z-index:20}
+.tot-in{max-width:1360px;margin:0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.tot-n{flex:1 1 240px}
+.tot-n small{display:block;font-size:12px;color:var(--muted)}
+.tot-n b{font:800 clamp(22px,4vw,30px)/1.05 var(--display)}
+.btn{border:0;border-radius:999px;padding:11px 18px;font:600 13.5px var(--body);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.wa{background:#1ea661;color:#fff}
+.btn.alt{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.modal{position:fixed;inset:0;background:rgba(15,17,20,.78);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}
+.modal.open{display:flex}
+.modal-box{background:#fff;border-radius:20px;max-width:680px;width:100%;padding:18px}
+.modal-box img{width:100%;border-radius:12px;margin-bottom:12px}
+@media(max-width:920px){.app{grid-template-columns:1fr}.stage{position:static}#view{height:min(46vh,390px)}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html"><img src="../assets/brand/mobel_logo.png" alt="möbel" /></a>
+  <nav class="cfg-switch" aria-label="Configuradores 3D">
+    <a href="../configurador/">Centros de TV 3D</a>
+    <a href="../cocinas/">Cocinas 3D</a>
+    <a class="on" href="./">Stands Corporativos 3D</a>
+    <a href="../index.html">Volver a Web</a>
+  </nav>
+</header>
+
+<div class="app">
+  <div class="stage">
+    <canvas id="view"></canvas>
+    <div class="bar">
+      <button type="button" class="chip on" data-cam="persp">Perspectiva</button>
+      <button type="button" class="chip" data-cam="front">Frente</button>
+      <button type="button" class="chip" data-cam="top">Planta</button>
+      <label class="chip amb">Luz <input id="amb" type="range" min="15" max="100" value="68" /></label>
+    </div>
+    <div class="hud-bottom">
+      <span class="hud-pill" id="hudArea">Stand: 3.0 × 3.0 m · 2.60 m alto</span>
+      <span class="hud-pill" id="hudScope">Carpintería + Herrería + LED</span>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="steps">
+      <button type="button" class="step-btn on" data-step="1">1. Espacio</button>
+      <button type="button" class="step-btn" data-step="2">2. Estructura y Carpintería</button>
+      <button type="button" class="step-btn" data-step="3">3. Gráfica y Presupuesto</button>
+    </div>
+
+    <div id="step1" class="step-pane">
+      <div class="card">
+        <h2>Dimensiones del espacio de feria / evento</h2>
+        <div class="grid2">
+          <label class="f"><span>Formato rápido</span>
+            <select id="presetSize">
+              <option value="2x2">2 × 2 m (4 m²)</option>
+              <option value="3x2">3 × 2 m (6 m²)</option>
+              <option value="3x3" selected>3 × 3 m (9 m²)</option>
+              <option value="4x3">4 × 3 m (12 m²)</option>
+              <option value="6x3">6 × 3 m (18 m²)</option>
+            </select>
+          </label>
+          <label class="f"><span>Alto estructura (cm)</span>
+            <input id="standH" type="number" min="220" max="420" step="10" value="270" />
+          </label>
+          <label class="f"><span>Ancho (cm)</span>
+            <input id="standW" type="number" min="180" max="700" step="20" value="300" />
+          </label>
+          <label class="f"><span>Profundidad (cm)</span>
+            <input id="standD" type="number" min="160" max="500" step="20" value="300" />
+          </label>
+        </div>
+        <div style="margin-top:10px" class="grid2">
+          <label class="f"><span>Tipo de apertura</span>
+            <select id="standOpen">
+              <option value="esquina">Esquina (2 frentes abiertos)</option>
+              <option value="frente">1 frente (pasillo)</option>
+              <option value="peninsula">Península (3 frentes)</option>
+              <option value="isla">Isla (4 frentes libres)</option>
+            </select>
+          </label>
+          <label class="chk" style="padding-top:20px"><input type="checkbox" id="hasDeck" checked /> Tarima elevada</label>
+        </div>
+      </div>
+    </div>
+
+    <div id="step2" class="step-pane" hidden>
+      <div class="card">
+        <h2>Herrería metálica y carpintería</h2>
+        <div class="grid2">
+          <label class="chk"><input type="checkbox" id="hasRigging" checked /> Pórtico metálico superior</label>
+          <label class="chk"><input type="checkbox" id="hasCounter" checked /> Counter / Mostrador</label>
+          <label class="chk"><input type="checkbox" id="hasShelf" checked /> Exhibidor luminoso</label>
+          <label class="chk"><input type="checkbox" id="hasTv" checked /> Pantalla TV promocional</label>
+          <label class="chk"><input type="checkbox" id="hasMeeting" checked /> Mesa alta + taburetes</label>
+          <label class="chk"><input type="checkbox" id="hasSlats" checked /> Revestimiento alistonado</label>
+        </div>
+        <div class="grid2" style="margin-top:10px">
+          <label class="f"><span>Estructura de herrería</span>
+            <select id="metalFinish">
+              <option value="Negro mate" selected>Hierro negro mate</option>
+              <option value="Dorado">Acero tono dorado</option>
+              <option value="Blanco">Hierro blanco satinado</option>
+              <option value="Aluminio">Aluminio natural</option>
+            </select>
+          </label>
+          <label class="f"><span>Iluminación LED</span>
+            <select id="ledColor">
+              <option value="calida" selected>Cálida + reflectores</option>
+              <option value="blanca">Blanca 6000K</option>
+              <option value="violeta">Acento corporativo LED</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <h2>Acabados del stand y mostrador</h2>
+        <div style="margin-bottom:12px">
+          <small style="color:var(--muted);font-weight:600">Backing y carpintería principal: <span id="lblBack">Roble Tostado</span></small>
+          <div class="sws" id="swBack"></div>
+        </div>
+        <div>
+          <small style="color:var(--muted);font-weight:600">Counter / Mostrador y acentos: <span id="lblCounter">Blanco Artico</span></small>
+          <div class="sws" id="swCounter"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="step3" class="step-pane" hidden>
+      <div class="card">
+        <h2>Identidad visual y rotulación 3D</h2>
+        <div class="grid2">
+          <label class="f"><span>Nombre de tu marca en el backing</span>
+            <input id="brandName" type="text" maxlength="22" value="TU MARCA" />
+          </label>
+          <label class="f"><span>Tamaño pantalla TV</span>
+            <select id="tvSize">
+              <option value="43">43 pulgadas</option>
+              <option value="55" selected>55 pulgadas</option>
+              <option value="65">65 pulgadas</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <h2>Alcance técnico del stand</h2>
+        <div class="spec-list" id="specList"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+          <button type="button" class="btn alt" id="btnJson">Descargar JSON</button>
+          <button type="button" class="btn alt" id="btnPhoto">Foto 3D</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="tot">
+  <div class="tot-in">
+    <div class="tot-n">
+      <small>Estimado referencial de stand corporativo (fabricación + montaje)</small>
+      <b id="totalPrice">$— USD</b>
+    </div>
+    <button type="button" class="btn alt" id="btnFotoBar">Foto 3D</button>
+    <a class="btn wa" id="btnWa" target="_blank" rel="noopener" href="https://wa.me/584220117738">Cotizar Stand por WhatsApp</a>
+  </div>
+</div>
+
+<div class="modal" id="photoModal">
+  <div class="modal-box">
+    <img id="photoImg" src="" alt="Vista 3D de tu stand corporativo" />
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <span style="font-size:13px;color:var(--muted)">Haz clic derecho o mantén presionada la imagen para guardarla.</span>
+      <button type="button" class="btn dark" onclick="document.getElementById('photoModal').classList.remove('open')">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<script src="../assets/vendor/three-mobel.js"></script>
+<script>
+(() => {
+  const T = window.THREE;
+  const WHATSAPP = "584220117738";
+  let PAL = [];
+  const state = {
+    standW: 300, standD: 300, standH: 270, standOpen: "esquina",
+    hasDeck: true, hasRigging: true, hasCounter: true, hasShelf: true,
+    hasTv: true, hasMeeting: true, hasSlats: true,
+    metalFinish: "Negro mate", ledColor: "calida",
+    colBack: "Roble Tostado", colCounter: "Blanco Artico",
+    brandName: "TU MARCA", tvSize: "55"
+  };
+
+  let scene, cam, R, root, texCache = {}, matCache = {};
+  let az = 0.62, el = 0.25, zoom = 1.0;
+
+  function loadTex(item) {
+    if (!item || !item.t) return null;
+    if (texCache[item.n]) return texCache[item.n];
+    const tex = new T.Texture();
+    const img = new Image();
+    img.onload = () => {
+      tex.image = img;
+      tex.wrapS = tex.wrapT = T.RepeatWrapping;
+      tex.repeat.set(1.5, 1.5);
+      tex.needsUpdate = true;
+    };
+    img.src = item.t;
+    texCache[item.n] = tex;
+    return tex;
+  }
+
+  function getMat(name, roughness = 0.55) {
+    const key = `${name}:${roughness}`;
+    if (matCache[key]) return matCache[key];
+    const item = PAL.find((p) => p.n === name) || PAL[0] || { n: name, c: "#d5cbbd" };
+    const mat = new T.MeshStandardMaterial({
+      color: item.t ? "#ffffff" : (item.c || "#d5cbbd"),
+      map: loadTex(item),
+      roughness,
+      metalness: 0.08
+    });
+    matCache[key] = mat;
+    return mat;
+  }
+
+  function makeBrandTexture(text) {
+    const c = document.createElement("canvas");
+    c.width = 1024; c.height = 256;
+    const g = c.getContext("2d");
+    g.fillStyle = "#19171c";
+    g.fillRect(0, 0, c.width, c.height);
+    g.strokeStyle = state.ledColor === "violeta" ? "#ae8bf4" : "#f5ff63";
+    g.lineWidth = 8;
+    g.strokeRect(12, 12, c.width - 24, c.height - 24);
+    g.fillStyle = "#ffffff";
+    g.font = "800 84px sans-serif";
+    g.textAlign = "center";
+    g.textBaseline = "middle";
+    g.fillText((text || "TU MARCA").toUpperCase(), c.width / 2, c.height / 2);
+    const tex = new T.CanvasTexture(c);
+    return new T.MeshBasicMaterial({ map: tex });
+  }
+
+  function box(w, h, d, mat, x, y, z) {
+    const m = new T.Mesh(new T.BoxGeometry(w, h, d), mat);
+    m.position.set(x, y, z);
+    m.castShadow = true;
+    m.receiveShadow = true;
+    root.add(m);
+    return m;
+  }
+
+  function calcPrice() {
+    const area = (state.standW / 100) * (state.standD / 100);
+    let total = area * 230 + (state.standH / 100) * 180;
+    if (state.hasDeck) total += area * 55;
+    if (state.hasRigging) total += 460;
+    if (state.hasCounter) total += 340;
+    if (state.hasShelf) total += 260;
+    if (state.hasTv) total += state.tvSize === "65" ? 210 : 140;
+    if (state.hasMeeting) total += 290;
+    if (state.hasSlats) total += 180;
+    return { area, total: Math.round(total / 10) * 10 };
+  }
+
+  function rebuildScene() {
+    if (!root) return;
+    while (root.children.length) root.remove(root.children[0]);
+
+    const W = state.standW / 100;
+    const D = state.standD / 100;
+    const H = state.standH / 100;
+    const metalHex = state.metalFinish === "Dorado" ? "#c9a653" : state.metalFinish === "Blanco" ? "#f1f1f2" : state.metalFinish === "Aluminio" ? "#b6bcc2" : "#222429";
+    const ledHex = state.ledColor === "blanca" ? "#eef6ff" : state.ledColor === "violeta" ? "#c49bff" : "#ffd68a";
+
+    const mMetal = new T.MeshStandardMaterial({ color: metalHex, roughness: 0.35, metalness: 0.72 });
+    const mBack = getMat(state.colBack, 0.5);
+    const mCounter = getMat(state.colCounter, 0.42);
+    const mDeck = new T.MeshStandardMaterial({ color: "#2d2a2f", roughness: 0.78 });
+    const mGround = new T.MeshStandardMaterial({ color: "#1c1f24", roughness: 0.92 });
+    const mLed = new T.MeshBasicMaterial({ color: ledHex });
+
+    // Ground & Deck
+    box(W + 2.4, 0.02, D + 2.4, mGround, 0, -0.01, 0);
+    const baseY = state.hasDeck ? 0.08 : 0.0;
+    if (state.hasDeck) {
+      box(W, 0.08, D, mDeck, 0, 0.04, 0);
+      box(W + 0.02, 0.015, D + 0.02, mLed, 0, 0.012, 0);
+    }
+
+    // Back wall (and side wall depending on apertura)
+    if (state.standOpen !== "isla") {
+      box(W, H, 0.12, mBack, 0, baseY + H / 2, -D / 2 + 0.06);
+      // Brand sign illuminated panel
+      box(Math.min(W * 0.72, 2.3), 0.54, 0.05, makeBrandTexture(state.brandName), 0, baseY + H - 0.52, -D / 2 + 0.14);
+
+      if (state.hasSlats) {
+        const nSlats = 8;
+        const startX = -W / 2 + 0.16;
+        for (let i = 0; i < nSlats; i++) {
+          box(0.05, H - 0.12, 0.04, mCounter, startX + i * 0.09, baseY + H / 2, -D / 2 + 0.14);
+        }
+      }
+      if (state.standOpen === "frente" || state.standOpen === "esquina") {
+        box(0.12, H, D * 0.75, mBack, -W / 2 + 0.06, baseY + H / 2, -D / 2 + (D * 0.75) / 2);
+      }
+      if (state.standOpen === "frente") {
+        box(0.12, H, D * 0.75, mBack, W / 2 - 0.06, baseY + H / 2, -D / 2 + (D * 0.75) / 2);
+      }
+    }
+
+    // Herrería overhead rigging
+    if (state.hasRigging) {
+      box(0.08, H, 0.08, mMetal, -W / 2 + 0.06, baseY + H / 2, D / 2 - 0.06);
+      box(0.08, H, 0.08, mMetal, W / 2 - 0.06, baseY + H / 2, D / 2 - 0.06);
+      box(W, 0.14, 0.12, mMetal, 0, baseY + H - 0.07, D / 2 - 0.06);
+      box(0.10, 0.12, D, mMetal, -W / 2 + 0.06, baseY + H - 0.07, 0);
+      box(0.10, 0.12, D, mMetal, W / 2 - 0.06, baseY + H - 0.07, 0);
+      box(W - 0.4, 0.025, 0.04, mLed, 0, baseY + H - 0.15, D / 2 - 0.06);
+    }
+
+    // Counter / Mostrador
+    if (state.hasCounter) {
+      const cw = Math.min(1.5, W * 0.5);
+      box(cw, 0.96, 0.55, mCounter, -W * 0.12, baseY + 0.48, D / 2 - 0.55);
+      box(cw + 0.06, 0.04, 0.62, mMetal, -W * 0.12, baseY + 0.98, D / 2 - 0.55);
+      box(cw - 0.1, 0.02, 0.02, mLed, -W * 0.12, baseY + 0.06, D / 2 - 0.27);
+    }
+
+    // Exhibitor tower with LED shelves
+    if (state.hasShelf) {
+      const sx = W / 2 - 0.55, sz = -D / 2 + 0.45;
+      box(0.7, H - 0.35, 0.38, mMetal, sx, baseY + (H - 0.35) / 2, sz);
+      for (const py of [0.65, 1.15, 1.65]) {
+        box(0.64, 0.03, 0.34, mCounter, sx, baseY + py, sz + 0.03);
+        box(0.56, 0.015, 0.02, mLed, sx, baseY + py - 0.02, sz + 0.14);
+      }
+    }
+
+    // TV Screen
+    if (state.hasTv) {
+      const tvW = state.tvSize === "65" ? 1.45 : state.tvSize === "55" ? 1.24 : 0.98;
+      const tvH = tvW * 0.57;
+      box(tvW + 0.05, tvH + 0.05, 0.04, mMetal, 0, baseY + 1.45, -D / 2 + 0.16);
+      box(tvW, tvH, 0.02, new T.MeshStandardMaterial({ color: "#151d2e", emissive: "#1f3763", emissiveIntensity: 0.4, roughness: 0.1 }), 0, baseY + 1.45, -D / 2 + 0.185);
+    }
+
+    // Meeting table + stools
+    if (state.hasMeeting) {
+      const mx = W * 0.24, mz = D * 0.18;
+      box(0.72, 0.04, 0.72, mCounter, mx, baseY + 0.95, mz);
+      box(0.08, 0.94, 0.08, mMetal, mx, baseY + 0.47, mz);
+      box(0.45, 0.03, 0.45, mMetal, mx, baseY + 0.015, mz);
+      box(0.32, 0.04, 0.32, mBack, mx - 0.52, baseY + 0.68, mz);
+      box(0.04, 0.66, 0.04, mMetal, mx - 0.52, baseY + 0.33, mz);
+    }
+  }
+
+  function updateCam() {
+    if (!cam) return;
+    const dist = Math.max(4.6, (state.standW / 100) * 1.85) * zoom;
+    cam.position.set(Math.sin(az) * Math.cos(el) * dist, Math.max(0.7, Math.sin(el) * dist + 1.2), Math.cos(az) * Math.cos(el) * dist);
+    cam.lookAt(0, 1.2, 0);
+  }
+
+  function syncUI() {
+    const { area, total } = calcPrice();
+    document.getElementById("hudArea").textContent = `Stand: ${(state.standW / 100).toFixed(1)} × ${(state.standD / 100).toFixed(1)} m (${area.toFixed(1)} m²) · ${state.standOpen}`;
+    document.getElementById("totalPrice").textContent = `$${total} USD (ref.)`;
+
+    const items = [
+      ["Área y apertura", `${(state.standW / 100).toFixed(1)}×${(state.standD / 100).toFixed(1)} m · ${state.standOpen}`],
+      ["Estructura herrería", state.hasRigging ? state.metalFinish : "Sin pórtico superior"],
+      ["Carpintería backing", `${state.colBack}${state.hasSlats ? " + alistonado" : ""}`],
+      ["Mostrador / Counter", state.hasCounter ? state.colCounter : "No incluido"],
+      ["Rotulación 3D", state.brandName || "Por definir"],
+      ["Equipamiento", [state.hasTv ? `TV ${state.tvSize}"` : "", state.hasShelf ? "Exhibidor LED" : "", state.hasMeeting ? "Zona reunión" : ""].filter(Boolean).join(" · ") || "Básico"]
+    ];
+    document.getElementById("specList").innerHTML = items.map(([k, v]) => `<div><span style="color:var(--muted)">${k}</span><strong>${v}</strong></div>`).join("");
+
+    const msg = `Hola möbel, diseñé mi Stand Corporativo en el Configurador 3D: ${(state.standW / 100).toFixed(1)}×${(state.standD / 100).toFixed(1)} m (${state.standOpen}), marca "${state.brandName}", backing ${state.colBack}, mostrador ${state.colCounter}, herrería ${state.metalFinish}${state.hasTv ? `, TV ${state.tvSize}"` : ""}. Estimado ref.: $${total} USD.`;
+    document.getElementById("btnWa").href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+    rebuildScene();
+  }
+
+  function renderSwatches() {
+    const paint = (id, key, lblId) => {
+      const wrap = document.getElementById(id);
+      const list = PAL.filter((p) => !p.mar).slice(0, 14);
+      wrap.innerHTML = "";
+      list.forEach((p) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.title = p.n;
+        b.style.background = p.th ? `url(${p.th}) center/cover` : p.c;
+        if (state[key] === p.n) b.classList.add("on");
+        b.onclick = () => {
+          state[key] = p.n;
+          document.getElementById(lblId).textContent = p.n;
+          wrap.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b));
+          syncUI();
+        };
+        wrap.appendChild(b);
+      });
+    };
+    paint("swBack", "colBack", "lblBack");
+    paint("swCounter", "colCounter", "lblCounter");
+  }
+
+  function init3D() {
+    const canvas = document.getElementById("view");
+    R = new T.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+    R.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+    R.setSize(canvas.clientWidth, canvas.clientHeight, false);
+    R.shadowMap.enabled = true;
+    scene = new T.Scene();
+    scene.background = new T.Color("#14171a");
+    cam = new T.PerspectiveCamera(42, canvas.clientWidth / canvas.clientHeight, 0.1, 50);
+    root = new T.Group();
+    scene.add(root);
+
+    const amb = new T.AmbientLight("#ffffff", 0.78);
+    const dir = new T.DirectionalLight("#fff8ee", 1.15);
+    dir.position.set(4, 7, 5);
+    dir.castShadow = true;
+    scene.add(amb, dir);
+
+    document.getElementById("amb").addEventListener("input", (e) => { amb.intensity = 0.25 + (e.target.value / 100) * 0.9; });
+
+    let drag = false, px = 0, py = 0;
+    canvas.addEventListener("pointerdown", (e) => { drag = true; px = e.clientX; py = e.clientY; canvas.setPointerCapture(e.pointerId); });
+    canvas.addEventListener("pointermove", (e) => {
+      if (!drag) return;
+      az -= (e.clientX - px) * 0.008;
+      el = Math.max(0.05, Math.min(1.25, el + (e.clientY - py) * 0.007));
+      px = e.clientX; py = e.clientY;
+    });
+    canvas.addEventListener("pointerup", () => { drag = false; });
+    canvas.addEventListener("wheel", (e) => { e.preventDefault(); zoom = Math.max(0.55, Math.min(1.75, zoom + e.deltaY * 0.001)); }, { passive: false });
+
+    const onResize = () => {
+      const w = canvas.clientWidth, h = canvas.clientHeight;
+      if (!w || !h) return;
+      R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
+    };
+    window.addEventListener("resize", onResize);
+    (function loop() { requestAnimationFrame(loop); updateCam(); R.render(scene, cam); })();
+  }
+
+  function wire() {
+    document.querySelectorAll(".step-btn").forEach((b) => {
+      b.onclick = () => {
+        document.querySelectorAll(".step-btn").forEach((x) => x.classList.toggle("on", x === b));
+        document.querySelectorAll(".step-pane").forEach((p) => { p.hidden = p.id !== `step${b.dataset.step}`; });
+      };
+    });
+    document.querySelectorAll("[data-cam]").forEach((b) => {
+      b.onclick = () => {
+        document.querySelectorAll("[data-cam]").forEach((x) => x.classList.toggle("on", x === b));
+        if (b.dataset.cam === "front") { az = 0; el = 0.08; zoom = 0.95; }
+        else if (b.dataset.cam === "top") { az = 0; el = 1.24; zoom = 1.05; }
+        else { az = 0.62; el = 0.25; zoom = 1.0; }
+      };
+    });
+    document.getElementById("presetSize").addEventListener("change", (e) => {
+      const [w, d] = e.target.value.split("x").map((n) => Number(n) * 100);
+      state.standW = w; state.standD = d;
+      document.getElementById("standW").value = w;
+      document.getElementById("standD").value = d;
+      syncUI();
+    });
+    ["standW", "standD", "standH", "standOpen", "metalFinish", "ledColor", "brandName", "tvSize"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", (e) => { state[id] = e.target.type === "number" ? Number(e.target.value) : e.target.value; syncUI(); });
+    });
+    ["hasDeck", "hasRigging", "hasCounter", "hasShelf", "hasTv", "hasMeeting", "hasSlats"].forEach((id) => {
+      document.getElementById(id).addEventListener("change", (e) => { state[id] = e.target.checked; syncUI(); });
+    });
+
+    const snap = () => {
+      document.getElementById("photoImg").src = R.domElement.toDataURL("image/jpeg", 0.92);
+      document.getElementById("photoModal").classList.add("open");
+    };
+    document.getElementById("btnPhoto").onclick = snap;
+    document.getElementById("btnFotoBar").onclick = snap;
+    document.getElementById("btnJson").onclick = () => {
+      const payload = JSON.stringify({ app: "configurador-stands-mobel", fecha: new Date().toISOString(), ...state, estimado: calcPrice() }, null, 2);
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([payload], { type: "application/json" }));
+      a.download = "diseno-stand-mobel.json";
+      a.click();
+    };
+  }
+
+  fetch(window.MOBEL_PALETTE_URL || "../data/palette.json").then((r) => r.json()).then((pal) => {
+    PAL = pal;
+    init3D();
+    renderSwatches();
+    wire();
+    syncUI();
+  });
+})();
+</script>
+</body>
+</html>

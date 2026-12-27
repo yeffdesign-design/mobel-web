@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>Configurador 3D de Cocinas — möbel</title>
+<link rel="icon" type="image/png" href="../assets/brand/mobel-icon-1024.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" />
+<style>
+:root{
+  --bg:#f2f1f3;--surface:#ffffff;--surface2:#f8f8f9;--ink:#19171c;--muted:#6e6e73;--line:#e5e4e7;
+  --accent:#7a40ed;--sky:#00a8ff;--lime:#f5ff63;--stage:#14171a;
+  --display:'Plus Jakarta Sans','Inter',system-ui,sans-serif;--body:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.45 var(--body);padding-bottom:110px}
+header.top{max-width:1360px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.logo{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.logo img{height:24px;width:auto;display:block}
+.cfg-switch{display:flex;gap:6px;flex-wrap:wrap;background:#fff;padding:5px;border-radius:999px;border:1px solid var(--line)}
+.cfg-switch a{text-decoration:none;color:var(--muted);font:600 13px var(--body);padding:7px 14px;border-radius:999px;transition:all .16s}
+.cfg-switch a:hover{color:var(--ink);background:var(--bg)}
+.cfg-switch a.on{background:var(--ink);color:#fff}
+.app{max-width:1360px;margin:0 auto;padding:0 16px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:18px;align-items:start}
+.stage{position:sticky;top:12px;background:var(--stage);border-radius:24px;overflow:hidden;border:1px solid rgba(255,255,255,.1)}
+#view{display:block;width:100%;height:min(74vh,700px);touch-action:none;cursor:grab}
+#view:active{cursor:grabbing}
+.stage .bar{position:absolute;left:12px;right:12px;top:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;pointer-events:none}
+.stage .bar>*{pointer-events:auto}
+.chip{background:rgba(20,23,26,.78);color:#eef1f2;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:7px 13px;font:600 12.5px var(--body);backdrop-filter:blur(8px);cursor:pointer}
+.chip.on{background:#fff;color:var(--ink)}
+.amb{margin-left:auto;display:flex;align-items:center;gap:8px;cursor:default}
+.amb input{width:95px;accent-color:var(--lime)}
+.hud-bottom{position:absolute;left:12px;right:12px;bottom:12px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;pointer-events:none}
+.hud-pill{background:rgba(20,23,26,.8);color:#f3f2f6;border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:6px 12px;font-size:12px;backdrop-filter:blur(8px)}
+.panel{display:flex;flex-direction:column;gap:12px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--surface);padding:6px;border-radius:16px;border:1px solid var(--line)}
+.step-btn{border:0;background:transparent;color:var(--muted);padding:10px 8px;border-radius:11px;font:600 13px var(--body);cursor:pointer}
+.step-btn.on{background:var(--ink);color:#fff}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px}
+.card h2{font:700 16px/1.2 var(--display);margin:0 0 12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+label.f{display:block;font-size:12px;color:var(--muted);font-weight:500}
+label.f>span{display:block;margin-bottom:4px}
+input[type=number],input[type=text],select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface2);color:var(--ink);font:inherit}
+.chk{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:500;padding:4px 0;cursor:pointer}
+.chk input{width:17px;height:17px;accent-color:var(--accent)}
+.sws{display:flex;gap:7px;flex-wrap:wrap;margin-top:6px}
+.sws button{width:28px;height:28px;border-radius:50%;border:2px solid transparent;box-shadow:0 0 0 1px rgba(0,0,0,.18);cursor:pointer;padding:0;background-size:cover;background-position:center}
+.sws button.on{border-color:#fff;box-shadow:0 0 0 2.5px var(--accent);transform:scale(1.08)}
+.cut-table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px}
+.cut-table th,.cut-table td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line)}
+.cut-table th{color:var(--muted);font-weight:600}
+.tot{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:10px 16px;z-index:20}
+.tot-in{max-width:1360px;margin:0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.tot-n{flex:1 1 240px}
+.tot-n small{display:block;font-size:12px;color:var(--muted)}
+.tot-n b{font:800 clamp(22px,4vw,30px)/1.05 var(--display)}
+.btn{border:0;border-radius:999px;padding:11px 18px;font:600 13.5px var(--body);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.wa{background:#1ea661;color:#fff}
+.btn.alt{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.modal{position:fixed;inset:0;background:rgba(15,17,20,.78);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}
+.modal.open{display:flex}
+.modal-box{background:#fff;border-radius:20px;max-width:680px;width:100%;padding:18px}
+.modal-box img{width:100%;border-radius:12px;margin-bottom:12px}
+@media(max-width:920px){.app{grid-template-columns:1fr}.stage{position:static}#view{height:min(46vh,390px)}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html"><img src="../assets/brand/mobel_logo.png" alt="möbel" /></a>
+  <nav class="cfg-switch" aria-label="Configuradores 3D">
+    <a href="../configurador/">Centros de TV 3D</a>
+    <a class="on" href="./">Cocinas 3D</a>
+    <a href="../stands/">Stands Corporativos 3D</a>
+    <a href="../index.html">Volver a Web</a>
+  </nav>
+</header>
+
+<div class="app">
+  <div class="stage">
+    <canvas id="view"></canvas>
+    <div class="bar">
+      <button type="button" class="chip on" data-cam="persp">Perspectiva</button>
+      <button type="button" class="chip" data-cam="front">Alzado</button>
+      <button type="button" class="chip" data-cam="top">Planta</button>
+      <label class="chip amb">Luz <input id="amb" type="range" min="15" max="100" value="62" /></label>
+    </div>
+    <div class="hud-bottom">
+      <span class="hud-pill" id="hudArea">Plano: En L · 320 × 220 cm</span>
+      <span class="hud-pill" id="hudBoards">Tableros estimados: —</span>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="steps">
+      <button type="button" class="step-btn on" data-step="1">1. Plano</button>
+      <button type="button" class="step-btn" data-step="2">2. Módulos y Acabados</button>
+      <button type="button" class="step-btn" data-step="3">3. Corte y Presupuesto</button>
+    </div>
+
+    <div id="step1" class="step-pane">
+      <div class="card">
+        <h2>Plano del área de cocina</h2>
+        <div class="grid2">
+          <label class="f"><span>Distribución</span>
+            <select id="layoutType">
+              <option value="lineal">Lineal (1 pared)</option>
+              <option value="L" selected>En L (2 paredes)</option>
+              <option value="U">En U (3 paredes)</option>
+            </select>
+          </label>
+          <label class="f"><span>Alto techo (cm)</span>
+            <input id="wallH" type="number" min="230" max="340" step="5" value="260" />
+          </label>
+          <label class="f"><span>Largo pared principal A (cm)</span>
+            <input id="lenA" type="number" min="180" max="600" step="10" value="320" />
+          </label>
+          <label class="f" id="lenBWrap"><span>Largo retorno B (cm)</span>
+            <input id="lenB" type="number" min="140" max="420" step="10" value="220" />
+          </label>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <h2>Puntos de servicio y arquitectura</h2>
+        <div class="grid2">
+          <label class="chk"><input type="checkbox" id="hasWindow" checked /> Ventana en pared A</label>
+          <label class="chk"><input type="checkbox" id="hasColumn" /> Columna estructural</label>
+          <label class="chk"><input type="checkbox" id="hasSink" checked /> Punto de agua / Fregadero</label>
+          <label class="chk"><input type="checkbox" id="hasStove" checked /> Estufa / Salida de gas</label>
+        </div>
+      </div>
+    </div>
+
+    <div id="step2" class="step-pane" hidden>
+      <div class="card">
+        <h2>Módulos de cocina</h2>
+        <div class="grid2">
+          <label class="chk"><input type="checkbox" id="hasUpper" checked /> Alacenas superiores</label>
+          <label class="chk"><input type="checkbox" id="hasTower" checked /> Torre hornos + nevera</label>
+          <label class="chk"><input type="checkbox" id="hasIsland" checked /> Isla / Desayunador</label>
+          <label class="chk"><input type="checkbox" id="hasInternalDrawers" checked /> Gavetas internas</label>
+        </div>
+        <div class="grid2" style="margin-top:10px" id="islandDims">
+          <label class="f"><span>Largo isla (cm)</span>
+            <input id="islandW" type="number" min="120" max="320" step="10" value="180" />
+          </label>
+          <label class="f"><span>Fondo isla (cm)</span>
+            <input id="islandD" type="number" min="65" max="110" step="5" value="85" />
+          </label>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <h2>Herrajes e iluminación</h2>
+        <div class="grid2">
+          <label class="f"><span>Apertura de frentes</span>
+            <select id="openSys">
+              <option value="Gola">Perfil Gola oculto</option>
+              <option value="Push-open">Push-open sin tirador</option>
+              <option value="Tiradores">Tiradores metálicos</option>
+            </select>
+          </label>
+          <label class="f"><span>Correderas de gavetas</span>
+            <select id="slides">
+              <option value="Ocultas cierre suave">Ocultas cierre suave</option>
+              <option value="Telescópicas">Telescópicas reforzadas</option>
+            </select>
+          </label>
+          <label class="f"><span>Tipo alacena superior</span>
+            <select id="upperType">
+              <option value="Abatible">Puertas abatibles</option>
+              <option value="Elevable">Puertas elevables hidráulicas</option>
+            </select>
+          </label>
+          <label class="f"><span>Luz LED bajo alacena</span>
+            <select id="ledMode">
+              <option value="calida" selected>LED Cálida</option>
+              <option value="neutra">LED Neutra</option>
+              <option value="fria">LED Fría</option>
+              <option value="off">Sin LED</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <h2>Acabados y materiales reales</h2>
+        <div style="margin-bottom:12px">
+          <small style="color:var(--muted);font-weight:600">Frentes muebles bajos e isla: <span id="lblLower">Cashmere</span></small>
+          <div class="sws" id="swLower"></div>
+        </div>
+        <div style="margin-bottom:12px">
+          <small style="color:var(--muted);font-weight:600">Alacenas / Torre: <span id="lblUpper">Roble Monteiro</span></small>
+          <div class="sws" id="swUpper"></div>
+        </div>
+        <div>
+          <small style="color:var(--muted);font-weight:600">Tope / Mesón: <span id="lblTop">Mármol blanco</span></small>
+          <div class="sws" id="swTop"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="step3" class="step-pane" hidden>
+      <div class="card">
+        <h2>Despiece y optimización de corte (láminas 122×244 cm)</h2>
+        <p style="margin:0 0 8px;font-size:13px;color:var(--muted)">Cálculo preliminar de aprovechamiento para optimizar tableros antes de corte y canteado.</p>
+        <table class="cut-table">
+          <thead><tr><th>Grupo / Módulo</th><th>Piezas est.</th><th>Área m²</th></tr></thead>
+          <tbody id="cutBody"></tbody>
+        </table>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <h2>Exportar para taller / SketchUp</h2>
+        <p style="margin:0 0 12px;font-size:13px;color:var(--muted)">Descarga tu configuración en JSON o envía el resumen completo por WhatsApp para revisión de medidas en obra.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="btn alt" id="btnJson">Descargar JSON (SketchUp)</button>
+          <button type="button" class="btn alt" id="btnPhoto">Foto 3D</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="tot">
+  <div class="tot-in">
+    <div class="tot-n">
+      <small>Estimado referencial de cocina integral (sujeto a medidas en sitio)</small>
+      <b id="totalPrice">$— USD</b>
+    </div>
+    <button type="button" class="btn alt" id="btnFotoBar">Foto 3D</button>
+    <a class="btn wa" id="btnWa" target="_blank" rel="noopener" href="https://wa.me/584220117738">Cotizar cocina por WhatsApp</a>
+  </div>
+</div>
+
+<div class="modal" id="photoModal">
+  <div class="modal-box">
+    <img id="photoImg" src="" alt="Vista 3D de tu cocina möbel" />
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <span style="font-size:13px;color:var(--muted)">Haz clic derecho o mantén presionada la imagen para guardarla.</span>
+      <button type="button" class="btn dark" onclick="document.getElementById('photoModal').classList.remove('open')">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<script src="../assets/vendor/three-mobel.js"></script>
+<script>
+(() => {
+  const T = window.THREE;
+  const WHATSAPP = "584220117738";
+  let PAL = [];
+  const state = {
+    layoutType: "L", wallH: 260, lenA: 320, lenB: 220,
+    hasWindow: true, hasColumn: false, hasSink: true, hasStove: true,
+    hasUpper: true, hasTower: true, hasIsland: true, hasInternalDrawers: true,
+    islandW: 180, islandD: 85,
+    openSys: "Gola", slides: "Ocultas cierre suave", upperType: "Abatible", ledMode: "calida",
+    colLower: "Cashmere", colUpper: "Roble Monteiro", colTop: "Mármol blanco"
+  };
+
+  let scene, cam, R, root, texCache = {}, matCache = {};
+  let az = 0.58, el = 0.28, zoom = 1.0, targetCam = null;
+
+  function loadTex(item) {
+    if (!item || !item.t) return null;
+    if (texCache[item.n]) return texCache[item.n];
+    const tex = new T.Texture();
+    const img = new Image();
+    img.onload = () => {
+      tex.image = img;
+      tex.wrapS = tex.wrapT = T.RepeatWrapping;
+      tex.repeat.set(1.5, 1.5);
+      tex.needsUpdate = true;
+    };
+    img.src = item.t;
+    texCache[item.n] = tex;
+    return tex;
+  }
+
+  function getMat(name, roughness = 0.55) {
+    const key = `${name}:${roughness}`;
+    if (matCache[key]) return matCache[key];
+    const item = PAL.find((p) => p.n === name) || PAL[0] || { n: name, c: "#d8d2c8" };
+    const mat = new T.MeshStandardMaterial({
+      color: item.t ? "#ffffff" : (item.c || "#d8d2c8"),
+      map: loadTex(item),
+      roughness,
+      metalness: name.includes("Brushed") || name.includes("Aluminio") ? 0.35 : 0.06
+    });
+    matCache[key] = mat;
+    return mat;
+  }
+
+  function box(w, h, d, mat, x, y, z, parent = root) {
+    const m = new T.Mesh(new T.BoxGeometry(w, h, d), mat);
+    m.position.set(x, y, z);
+    m.castShadow = true;
+    m.receiveShadow = true;
+    parent.add(m);
+    return m;
+  }
+
+  function calcCutAndPrice() {
+    const a = state.lenA / 100;
+    const b = state.layoutType === "lineal" ? 0 : (state.lenB / 100);
+    const c = state.layoutType === "U" ? b * 0.85 : 0;
+    const lowerM = a + b + c;
+    const upperM = state.hasUpper ? Math.max(1.2, lowerM - (state.hasTower ? 1.25 : 0) - (state.hasWindow ? 0.9 : 0)) : 0;
+    const islandM = state.hasIsland ? state.islandW / 100 : 0;
+
+    const pieces = [];
+    const baseSqm = +(lowerM * 2.55).toFixed(1);
+    pieces.push({ name: "Módulos bajos + frentes", qty: Math.round(lowerM * 7.5), sqm: baseSqm });
+    if (state.hasUpper) pieces.push({ name: "Alacenas superiores", qty: Math.round(upperM * 6.5), sqm: +(upperM * 1.9).toFixed(1) });
+    if (state.hasTower) pieces.push({ name: "Torre hornos + panel nevera", qty: 14, sqm: 4.8 });
+    if (state.hasIsland) pieces.push({ name: "Isla / Desayunador", qty: 11, sqm: +(islandM * 2.4).toFixed(1) });
+    if (state.hasInternalDrawers) pieces.push({ name: "Cajones / Gavetas internas", qty: 16, sqm: 2.2 });
+
+    const totalSqm = pieces.reduce((s, p) => s + p.sqm, 0);
+    const boards = Math.max(3, Math.ceil(totalSqm / (2.97 * 0.82)));
+
+    // Referential total estimate combining carpentry, hardware, stone top & LED
+    let total = lowerM * 420 + upperM * 270;
+    if (state.hasTower) total += 690;
+    if (state.hasIsland) total += islandM * 460;
+    if (state.openSys === "Gola") total += 180;
+    if (state.openSys === "Push-open") total += 150;
+    if (state.slides === "Ocultas cierre suave") total += 160;
+    if (state.upperType === "Elevable" && state.hasUpper) total += 190;
+    if (state.ledMode !== "off" && state.hasUpper) total += 95;
+    if (state.hasInternalDrawers) total += 140;
+    total = Math.round(total / 10) * 10;
+
+    return { lowerM, upperM, islandM, pieces, totalSqm, boards, total };
+  }
+
+  function rebuildScene() {
+    if (!root) return;
+    while (root.children.length) root.remove(root.children[0]);
+
+    const W = state.lenA / 100;
+    const B = state.lenB / 100;
+    const H = state.wallH / 100;
+    const D = 0.62;
+    const baseH = 0.88;
+
+    const mWall = new T.MeshStandardMaterial({ color: "#eceae6", roughness: 0.9 });
+    const mFloor = new T.MeshStandardMaterial({ color: "#d7d2ca", roughness: 0.85 });
+    const mLower = getMat(state.colLower, 0.45);
+    const mUpper = getMat(state.colUpper, 0.52);
+    const mTop = getMat(state.colTop, 0.25);
+    const mMetal = new T.MeshStandardMaterial({ color: "#2b2e33", roughness: 0.35, metalness: 0.7 });
+    const mSteel = new T.MeshStandardMaterial({ color: "#b9c0c7", roughness: 0.28, metalness: 0.82 });
+    const mGlass = new T.MeshStandardMaterial({ color: "#191c22", roughness: 0.12, metalness: 0.3 });
+
+    // Floor & walls
+    box(W + 2.4, 0.04, Math.max(3.6, B + 1.8), mFloor, 0, -0.02, 0.8);
+    box(W + 1.2, H, 0.12, mWall, 0, H / 2, -0.06);
+    if (state.layoutType !== "lineal") {
+      box(0.12, H, B + 0.6, mWall, -W / 2 - 0.06, H / 2, (B + 0.6) / 2 - 0.12);
+    }
+    if (state.layoutType === "U") {
+      box(0.12, H, B + 0.6, mWall, W / 2 + 0.06, H / 2, (B + 0.6) / 2 - 0.12);
+    }
+    if (state.hasColumn) {
+      box(0.28, H, 0.28, new T.MeshStandardMaterial({ color: "#dcd8d2", roughness: 0.85 }), W / 2 - 0.14, H / 2, 0.14);
+    }
+    if (state.hasWindow) {
+      box(0.95, 0.82, 0.04, new T.MeshStandardMaterial({ color: "#b9ddf4", emissive: "#d7efff", emissiveIntensity: 0.45 }), -0.15, 1.55, 0.01);
+      box(0.99, 0.86, 0.02, mMetal, -0.15, 1.55, -0.005);
+    }
+
+    // Tower on left or right (right side)
+    const towerW = state.hasTower ? 1.35 : 0;
+    const runAW = Math.max(1.2, W - towerW);
+    const runAX = -W / 2 + runAW / 2;
+
+    // Lower cabinets along wall A
+    box(runAW, 0.10, D - 0.06, mMetal, runAX, 0.05, D / 2 - 0.02); // zoclo
+    box(runAW, baseH - 0.14, D, mLower, runAX, 0.10 + (baseH - 0.14) / 2, D / 2);
+    box(runAW + 0.02, 0.04, D + 0.03, mTop, runAX, baseH - 0.02, D / 2 + 0.01);
+
+    // Module seams on lower run A
+    const modsA = Math.max(2, Math.round(runAW / 0.62));
+    for (let i = 1; i < modsA; i++) {
+      const sx = -W / 2 + (runAW / modsA) * i;
+      box(0.01, baseH - 0.16, 0.02, mMetal, sx, 0.46, D + 0.005);
+    }
+
+    // Sink & Stove on wall A
+    if (state.hasSink) {
+      box(0.68, 0.025, 0.44, mSteel, runAX - runAW * 0.22, baseH + 0.01, D / 2);
+      box(0.03, 0.24, 0.03, mSteel, runAX - runAW * 0.22, baseH + 0.13, 0.14);
+      box(0.03, 0.03, 0.14, mSteel, runAX - runAW * 0.22, baseH + 0.25, 0.20);
+    }
+    if (state.hasStove) {
+      const stX = runAX + runAW * 0.22;
+      box(0.72, 0.025, 0.48, mGlass, stX, baseH + 0.012, D / 2);
+      box(0.14, 0.01, 0.14, mMetal, stX - 0.16, baseH + 0.03, D / 2 - 0.09);
+      box(0.14, 0.01, 0.14, mMetal, stX + 0.16, baseH + 0.03, D / 2 + 0.09);
+    }
+
+    // Wall B (L or U)
+    if (state.layoutType !== "lineal") {
+      const runB = Math.max(1.0, B - D);
+      box(D, baseH - 0.14, runB, mLower, -W / 2 + D / 2, 0.10 + (baseH - 0.14) / 2, D + runB / 2);
+      box(D + 0.03, 0.04, runB + 0.02, mTop, -W / 2 + D / 2, baseH - 0.02, D + runB / 2);
+    }
+    if (state.layoutType === "U") {
+      const runC = Math.max(1.0, B * 0.85 - D);
+      box(D, baseH - 0.14, runC, mLower, W / 2 - D / 2, 0.10 + (baseH - 0.14) / 2, D + runC / 2);
+      box(D + 0.03, 0.04, runC + 0.02, mTop, W / 2 - D / 2, baseH - 0.02, D + runC / 2);
+    }
+
+    // Tower (ovens + fridge niche)
+    if (state.hasTower) {
+      const tx = W / 2 - towerW / 2;
+      box(towerW, Math.min(2.25, H - 0.12), D + 0.02, mUpper, tx, Math.min(2.25, H - 0.12) / 2, D / 2);
+      // Oven column + fridge
+      box(0.58, 0.56, 0.04, mGlass, tx - 0.34, 1.05, D + 0.02);
+      box(0.58, 0.36, 0.04, mGlass, tx - 0.34, 1.56, D + 0.02);
+      box(0.66, 1.75, 0.04, mSteel, tx + 0.32, 0.92, D + 0.02);
+    }
+
+    // Upper cabinets + LED strip
+    if (state.hasUpper) {
+      const upY = 1.48;
+      const upH = Math.min(0.84, H - upY - 0.12);
+      const upX = state.hasWindow ? runAX + runAW * 0.22 : runAX;
+      const upW = state.hasWindow ? Math.max(0.9, runAW * 0.52) : runAW;
+      box(upW, upH, 0.35, mUpper, upX, upY + upH / 2, 0.175);
+      if (state.ledMode !== "off") {
+        const ledColor = state.ledMode === "calida" ? "#ffd28a" : (state.ledMode === "neutra" ? "#fff6e5" : "#d8eeff");
+        box(upW - 0.06, 0.015, 0.03, new T.MeshBasicMaterial({ color: ledColor }), upX, upY - 0.008, 0.22);
+      }
+    }
+
+    // Island
+    if (state.hasIsland) {
+      const iw = state.islandW / 100;
+      const id = state.islandD / 100;
+      const iz = Math.max(1.65, D + 1.05);
+      box(iw - 0.08, 0.10, id - 0.14, mMetal, 0, 0.05, iz);
+      box(iw, baseH - 0.14, id, mLower, 0, 0.10 + (baseH - 0.14) / 2, iz);
+      box(iw + 0.06, 0.045, id + 0.12, mTop, 0, baseH - 0.02, iz + 0.04);
+      // 2 Stools
+      for (const sx of [-iw * 0.25, iw * 0.25]) {
+        box(0.32, 0.04, 0.32, mLower, sx, 0.65, iz + id / 2 + 0.25);
+        box(0.04, 0.64, 0.04, mMetal, sx, 0.32, iz + id / 2 + 0.25);
+      }
+    }
+  }
+
+  function updateCam() {
+    if (!cam) return;
+    const dist = 5.4 * zoom;
+    const cx = Math.sin(az) * Math.cos(el) * dist;
+    const cy = Math.max(0.55, Math.sin(el) * dist + 1.15);
+    const cz = Math.cos(az) * Math.cos(el) * dist + 0.7;
+    cam.position.set(cx, cy, cz);
+    cam.lookAt(0, 1.05, 0.55);
+  }
+
+  function syncUI() {
+    document.getElementById("lenBWrap").style.display = state.layoutType === "lineal" ? "none" : "block";
+    document.getElementById("islandDims").style.display = state.hasIsland ? "grid" : "none";
+    const res = calcCutAndPrice();
+    document.getElementById("hudArea").textContent = `Plano: ${state.layoutType === "lineal" ? "Lineal" : "En " + state.layoutType} · ${state.lenA}${state.layoutType === "lineal" ? "" : "×" + state.lenB} cm`;
+    document.getElementById("hudBoards").textContent = `Tableros est.: ${res.boards} láminas (122×244)`;
+    document.getElementById("totalPrice").textContent = `$${res.total} USD (ref.)`;
+
+    const tbody = document.getElementById("cutBody");
+    tbody.innerHTML = res.pieces.map((p) => `<tr><td>${p.name}</td><td>${p.qty} pzas</td><td>${p.sqm} m²</td></tr>`).join("")
+      + `<tr style="font-weight:700"><td>Total material est. (${res.boards} tableros)</td><td>—</td><td>${res.totalSqm.toFixed(1)} m²</td></tr>`;
+
+    const msg = `Hola möbel, diseñé mi cocina en el Configurador 3D: distribución ${state.layoutType}, ${state.lenA}×${state.lenB} cm, bajos en ${state.colLower}, altos en ${state.colUpper}, tope ${state.colTop}, apertura ${state.openSys}, correderas ${state.slides}${state.hasTower ? ", con torre" : ""}${state.hasIsland ? `, isla ${state.islandW}×${state.islandD} cm` : ""}. Estimado ref.: $${res.total} USD (${res.boards} tableros est.).`;
+    document.getElementById("btnWa").href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+    rebuildScene();
+  }
+
+  function renderSwatches() {
+    const paint = (id, key, lblId, filterFn) => {
+      const wrap = document.getElementById(id);
+      const list = PAL.filter(filterFn).slice(0, 14);
+      wrap.innerHTML = "";
+      list.forEach((p) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.title = p.n;
+        b.style.background = p.th ? `url(${p.th}) center/cover` : p.c;
+        if (state[key] === p.n) b.classList.add("on");
+        b.onclick = () => {
+          state[key] = p.n;
+          document.getElementById(lblId).textContent = p.n;
+          wrap.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b));
+          syncUI();
+        };
+        wrap.appendChild(b);
+      });
+    };
+    paint("swLower", "colLower", "lblLower", (p) => !p.mar);
+    paint("swUpper", "colUpper", "lblUpper", (p) => !p.mar);
+    paint("swTop", "colTop", "lblTop", (p) => p.mar || p.n.includes("Blanco") || p.n.includes("Negro"));
+  }
+
+  function init3D() {
+    const canvas = document.getElementById("view");
+    R = new T.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+    R.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+    R.setSize(canvas.clientWidth, canvas.clientHeight, false);
+    R.shadowMap.enabled = true;
+    scene = new T.Scene();
+    scene.background = new T.Color("#14171a");
+    cam = new T.PerspectiveCamera(42, canvas.clientWidth / canvas.clientHeight, 0.1, 40);
+    root = new T.Group();
+    scene.add(root);
+
+    const amb = new T.AmbientLight("#ffffff", 0.72);
+    const dir = new T.DirectionalLight("#fff8ee", 1.1);
+    dir.position.set(4, 6, 5);
+    dir.castShadow = true;
+    scene.add(amb, dir);
+
+    document.getElementById("amb").addEventListener("input", (e) => {
+      amb.intensity = 0.2 + (e.target.value / 100) * 0.9;
+    });
+
+    let drag = false, px = 0, py = 0;
+    canvas.addEventListener("pointerdown", (e) => { drag = true; px = e.clientX; py = e.clientY; canvas.setPointerCapture(e.pointerId); });
+    canvas.addEventListener("pointermove", (e) => {
+      if (!drag) return;
+      az -= (e.clientX - px) * 0.008;
+      el = Math.max(0.05, Math.min(1.25, el + (e.clientY - py) * 0.007));
+      px = e.clientX; py = e.clientY;
+    });
+    canvas.addEventListener("pointerup", () => { drag = false; });
+    canvas.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      zoom = Math.max(0.55, Math.min(1.65, zoom + e.deltaY * 0.001));
+    }, { passive: false });
+
+    const onResize = () => {
+      const w = canvas.clientWidth, h = canvas.clientHeight;
+      if (!w || !h) return;
+      R.setSize(w, h, false);
+      cam.aspect = w / h;
+      cam.updateProjectionMatrix();
+    };
+    window.addEventListener("resize", onResize);
+
+    const animate = () => {
+      requestAnimationFrame(animate);
+      updateCam();
+      R.render(scene, cam);
+    };
+    animate();
+  }
+
+  function wire() {
+    document.querySelectorAll(".step-btn").forEach((b) => {
+      b.onclick = () => {
+        document.querySelectorAll(".step-btn").forEach((x) => x.classList.toggle("on", x === b));
+        document.querySelectorAll(".step-pane").forEach((p) => { p.hidden = p.id !== `step${b.dataset.step}`; });
+      };
+    });
+    document.querySelectorAll("[data-cam]").forEach((b) => {
+      b.onclick = () => {
+        document.querySelectorAll("[data-cam]").forEach((x) => x.classList.toggle("on", x === b));
+        if (b.dataset.cam === "front") { az = 0; el = 0.08; zoom = 0.95; }
+        else if (b.dataset.cam === "top") { az = 0; el = 1.24; zoom = 1.05; }
+        else { az = 0.58; el = 0.28; zoom = 1.0; }
+      };
+    });
+    ["layoutType", "wallH", "lenA", "lenB", "islandW", "islandD", "openSys", "slides", "upperType", "ledMode"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", (e) => { state[id] = e.target.type === "number" ? Number(e.target.value) : e.target.value; syncUI(); });
+    });
+    ["hasWindow", "hasColumn", "hasSink", "hasStove", "hasUpper", "hasTower", "hasIsland", "hasInternalDrawers"].forEach((id) => {
+      document.getElementById(id).addEventListener("change", (e) => { state[id] = e.target.checked; syncUI(); });
+    });
+
+    const snap = () => {
+      document.getElementById("photoImg").src = R.domElement.toDataURL("image/jpeg", 0.92);
+      document.getElementById("photoModal").classList.add("open");
+    };
+    document.getElementById("btnPhoto").onclick = snap;
+    document.getElementById("btnFotoBar").onclick = snap;
+
+    document.getElementById("btnJson").onclick = () => {
+      const payload = JSON.stringify({ app: "configurador-cocinas-mobel", fecha: new Date().toISOString(), ...state, resumen: calcCutAndPrice() }, null, 2);
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([payload], { type: "application/json" }));
+      a.download = "diseno-cocina-mobel.json";
+      a.click();
+    };
+  }
+
+  fetch(window.MOBEL_PALETTE_URL || "../data/palette.json").then((r) => r.json()).then((pal) => {
+    PAL = pal;
+    init3D();
+    renderSwatches();
+    wire();
+    syncUI();
+  });
+})();
+</script>
+</body>
+</html>
